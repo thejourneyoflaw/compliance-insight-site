@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合监管动态 · 合规洞察报告（可视化版）</title>
+<style>
+:root{--bg:#faf9f6;--ink:#13191c;--sub:#5b6b70;--faint:#8a969a;--line:#dfe4e1;--gold:#b8873a;
+--gold-soft:#f5eedd;--coral:#d86a52;--coral-deep:#b3402a;--card:#ffffff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;line-height:1.75}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 80px}
+.cover{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);
+border-radius:0 0 14px 14px;padding:44px 40px 34px;text-align:center;margin-bottom:18px}
+.cover .kicker{font-size:12px;letter-spacing:6px;color:var(--gold);font-weight:700}
+.cover h1{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:30px;line-height:1.45;margin:14px 0 4px;letter-spacing:.5px}
+.cover h2{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:22px;font-weight:700;letter-spacing:4px}
+.cover .issue{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:15px;color:var(--sub);margin-top:10px}
+.cover .meta{font-size:12.5px;color:var(--faint);margin-top:6px}
+.mode{display:inline-block;margin-top:14px;font-size:12px;border-radius:999px;padding:3px 12px;font-weight:700}
+.mode.warn{background:#fae9e4;color:var(--coral-deep)} .mode.ok{background:#eaf3ec;color:#3d7a52}
+.warn{background:#fae9e4;border:1px solid #f0c4b9;color:#8f3220;border-radius:10px;
+padding:12px 16px;font-size:13px;line-height:1.8;margin:0 0 18px;text-align:left}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+.stat-n{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:30px;font-weight:700;color:var(--gold)}
+.stat-l{font-size:12.5px;font-weight:700;margin-top:2px}
+.stat-s{font-size:11px;color:var(--faint)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.card h2,.chapter h2{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.cnt{font-size:12px;color:var(--faint);font-weight:400}
+.figcap{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.7}
+.note{font-size:11.5px;color:var(--coral-deep);background:#fae9e4;border-radius:8px;padding:6px 10px;margin-top:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.item header{border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--sub)}
+.badge{background:var(--ink);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700}
+.score{color:var(--gold);font-weight:800;font-size:14px}
+.tag{background:var(--gold-soft);color:var(--gold);border-radius:5px;padding:1px 8px;font-weight:600}
+.veri{border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}
+.chip{border:1px solid var(--line);background:#f7f8f6;border-radius:999px;padding:1px 9px;font-size:11px;color:var(--sub)}
+.item h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:17.5px;line-height:1.6;margin-top:9px}
+.blk{margin-bottom:13px}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:2px;color:var(--gold);margin-bottom:5px}
+.blk p{font-size:13.5px;color:#202a2f;text-align:justify}
+.blk ul{font-size:13.5px;padding-left:20px;color:#202a2f}
+.blk li{margin-bottom:4px}
+.blk.tech{background:#f7f8f6;border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+.quote{background:#eaf3ec;border-left:3px solid #3d7a52;padding:9px 13px;border-radius:0 8px 8px 0;
+font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:13px;color:#2f5f40;margin-bottom:8px}
+.quote .loc{display:block;font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-size:11px;color:#5f8a6d;margin-top:4px}
+.cite{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;padding:6px 0;
+border-bottom:1px dashed var(--line)}
+.tag.ok{background:#eaf3ec;color:#3d7a52} .tag.warn{background:var(--gold-soft);color:var(--gold)}
+.tag{border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.srcrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;
+border-top:1px dashed var(--line);padding-top:11px}
+.srcbtn{background:var(--gold);color:#fff;border-radius:8px;padding:7px 15px;font-size:13px;font-weight:600}
+.srcbtn:hover{filter:brightness(.94);text-decoration:none}
+.srcbtn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.muted{color:var(--faint)}
+.empty{padding:34px;text-align:center;color:var(--sub)}
+.excl{font-size:12.5px;color:var(--sub);padding-left:20px;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f2f4f1;font-weight:700}
+td.t{max-width:340px}
+tr.out td{color:var(--faint)}
+.h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:16px;margin:18px 0 8px}
+.notebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:13px;color:var(--sub)}
+.notebox h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:16px;color:var(--ink);margin-bottom:8px}
+.notebox p{margin-bottom:8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cover{padding:30px 20px}}
+@media print{body{background:#fff}.card,.item,.cover,.stat{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<div class="cover">
+  <div class="kicker">合规洞察 · 可视化版</div>
+  <h1>综合监管动态</h1>
+  <h2>合规洞察报告</h2>
+  <div class="issue">（未编号期次）</div>
+  <div class="meta">监测窗口：2026年11月26日至2026年12月10日 ｜ 本期信息截至2026年12月10日 ｜ 生成时间：2026-12-10 15:21</div>
+  <div class="meta">报告模式：演示/工作稿（含待核验条目）</div>
+  <span class="mode warn">含待核验条目</span>
+</div>
+
+<div class="warn">本报告为**含待核验条目的演示/工作稿**：窗口内 14 条尚未完成原文核验，全部条目已逐条标注「待核验·演示内容」，未经核验不得对外作为当期监管动态引用；切换正式模式后这 14 条将被排除。</div>
+
+<div class="stats"><div class="stat"><div class="stat-n">14</div><div class="stat-l">窗口内条目</div><div class="stat-s">回溯窗口全部条目</div></div><div class="stat"><div class="stat-n">5</div><div class="stat-l">自动入选</div><div class="stat-s">相关度阈值 55</div></div><div class="stat"><div class="stat-n">14</div><div class="stat-l">未核验/演示</div><div class="stat-s">正式模式将排除</div></div><div class="stat"><div class="stat-n">58.8</div><div class="stat-l">平均相关度</div><div class="stat-s">入选条目均分</div></div></div>
+
+<div class="card">
+  <h2>窗口内条目趋势</h2>
+  <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="窗口内每日条目趋势"><rect width="720" height="240" fill="#ffffff"/><line x1="46" y1="186.0" x2="700" y2="186.0" stroke="#dfe4e1"/><text x="38" y="190.0" text-anchor="end" font-size="10" fill="#5b6b70">0</text><line x1="46" y1="147.0" x2="700" y2="147.0" stroke="#dfe4e1"/><text x="38" y="151.0" text-anchor="end" font-size="10" fill="#5b6b70">0</text><line x1="46" y1="108.0" x2="700" y2="108.0" stroke="#dfe4e1"/><text x="38" y="112.0" text-anchor="end" font-size="10" fill="#5b6b70">1</text><line x1="46" y1="69.0" x2="700" y2="69.0" stroke="#dfe4e1"/><text x="38" y="73.0" text-anchor="end" font-size="10" fill="#5b6b70">2</text><line x1="46" y1="30.0" x2="700" y2="30.0" stroke="#dfe4e1"/><text x="38" y="34.0" text-anchor="end" font-size="10" fill="#5b6b70">3</text><rect x="56.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="56.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="67.8" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">11-26</text><rect x="100.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="100.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="143.7" y="82.0" width="22.7" height="104.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="143.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="155.0" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">11-28</text><rect x="187.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="187.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="230.9" y="134.0" width="22.7" height="52.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="230.9" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><text x="242.2" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">11-30</text><rect x="274.5" y="82.0" width="22.7" height="104.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="274.5" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><rect x="318.1" y="30.0" width="22.7" height="156.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="318.1" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><text x="329.4" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-02</text><rect x="361.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="361.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="405.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="405.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="416.6" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-04</text><rect x="448.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="448.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="492.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="492.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="503.8" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-06</text><rect x="536.1" y="134.0" width="22.7" height="52.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="536.1" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><rect x="579.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="579.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="591.0" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-08</text><rect x="623.3" y="30.0" width="22.7" height="156.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="623.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="666.9" y="82.0" width="22.7" height="104.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="666.9" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><text x="678.2" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-10</text><rect x="46" y="210" width="10" height="10" fill="#b8873a" opacity=".35" rx="2"/><text x="61" y="219" font-size="10.5" fill="#5b6b70">窗口内全部条目</text><rect x="176" y="210" width="10" height="10" fill="#b8873a" rx="2"/><text x="191" y="219" font-size="10.5" fill="#5b6b70">自动入选条目</text></svg>
+  <div class="note">示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用</div>
+</div>
+
+<div class="card">
+  <h2>入选条目类型分布</h2>
+  <svg viewBox="0 0 720 124" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="124" fill="#ffffff"/><text x="158" y="29" text-anchor="end" font-size="12" fill="#13191c">政策文件</text><rect x="168" y="17" width="472.0" height="16" fill="#b8873a" opacity="0.90" rx="3"/><text x="648.0" y="30" font-size="11.5" fill="#5b6b70">2</text><text x="158" y="59" text-anchor="end" font-size="12" fill="#13191c">行业动态</text><rect x="168" y="47" width="472.0" height="16" fill="#b8873a" opacity="0.90" rx="3"/><text x="648.0" y="60" font-size="11.5" fill="#5b6b70">2</text><text x="158" y="89" text-anchor="end" font-size="12" fill="#13191c">征求意见</text><rect x="168" y="77" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="90" font-size="11.5" fill="#5b6b70">1</text></svg>
+  <h2 style="margin-top:18px">命中业务线分布（内部评分口径，不含公司身份信息）</h2>
+  <svg viewBox="0 0 720 184" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="184" fill="#ffffff"/><text x="158" y="29" text-anchor="end" font-size="12" fill="#13191c">数据要素</text><rect x="168" y="17" width="472.0" height="16" fill="#b8873a" opacity="0.90" rx="3"/><text x="648.0" y="30" font-size="11.5" fill="#5b6b70">5</text><text x="158" y="59" text-anchor="end" font-size="12" fill="#13191c">信息化·网安</text><rect x="168" y="47" width="377.6" height="16" fill="#b8873a" opacity="0.83" rx="3"/><text x="553.6" y="60" font-size="11.5" fill="#5b6b70">4</text><text x="158" y="89" text-anchor="end" font-size="12" fill="#13191c">涉外合规</text><rect x="168" y="77" width="283.2" height="16" fill="#b8873a" opacity="0.76" rx="3"/><text x="459.2" y="90" font-size="11.5" fill="#5b6b70">3</text><text x="158" y="119" text-anchor="end" font-size="12" fill="#13191c">AI应用</text><rect x="168" y="107" width="283.2" height="16" fill="#b8873a" opacity="0.76" rx="3"/><text x="459.2" y="120" font-size="11.5" fill="#5b6b70">3</text><text x="158" y="149" text-anchor="end" font-size="12" fill="#13191c">数字建造平台</text><rect x="168" y="137" width="94.4" height="16" fill="#b8873a" opacity="0.62" rx="3"/><text x="270.4" y="150" font-size="11.5" fill="#5b6b70">1</text></svg>
+  <div class="figcap">业务线为相关度评分的内部权重维度，用于排序，不代表已确认的业务事实。</div>
+  <div class="note">示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用</div>
+</div>
+
+<section class="chapter"><h2>人工智能与算法监管动态<span class="cnt">2 条</span></h2>
+<article class="item" id="item-itm-20261210-5190">
+  <header>
+    <div class="meta">
+      <span class="badge">01</span>
+      <span class="score">57</span>
+      <span class="tag">行业动态</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">澎湃新闻 · 澎湃 › 财经 · 2026-12-10</span>
+      <span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>数据不出境，智能卖全球：临港推出“境内计算、境外交付”的AI出海新模式</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>数据不出境，智能卖全球：临港推出“境内计算、境外交付”的AI出海新模式
+澎湃新闻记者 王晶晶
+原创新闻
+2026-12-10 21:04
+来源：澎湃新闻
+∙ 自贸区连线 &gt;
+听全文
+字号
+“随着人工智能大模型的快速普及，AI出海的载体和场景发生了根本性变化，词元、模型、智能体出海已成为主流趋势。”12月9日，在2026临港新片区AI出海服务合作大会期间，临港新片区管委会数据处干部鲁斌对澎湃新闻（www.thepaper.cn）等媒体作出了上述表示。这一载体形态的变迁，推动了跨境数据服务的迭代升级。
+当日，临港新片区正式推出数据跨境2.0的AI出海全服务体系，包含数据链路、技术对接、规则对接、场景落地四层架构，并上线“滴水智航”AI出海一站式合规服务平台。
+临港新片区管委会数据处副处长陈黄超表示，数据跨境1.0时期主要解决跨国企业内部的数据传输问题，本质上是“通道问题”；而到了2.0时期，主要解决中资企业AI产品出海问题，其性质转变为“贸易行为”。既然是贸易，就意味着数据有买有卖，这便牵涉到国际规则互认问题。
+中国信通院首席国际合作专家刘睿在解读当日发布的《临港新片区算力出海实践指南》时指出，以往将算力部署海外或使用海外云资源的模式，面临资产总投入高、算力供给波动大，以及核心模型业务数据和商业价值容易外露等风险。对此，临港正探索一种依托境内算力与开源模型、向境外合规交付智能化服务的“境内计算、境外交付”新模式。
+这一新模式的运转，依托于临港的底层设施。陈黄超介绍，临港已具备5条海光缆、3个国际海缆登陆站，国际专线最低时延23毫秒，并拥有近14万P的算力规模。在此基础上，临港建设了国际数据中心，境外数据进入后，将在可控可信的隔离空间内完成加工，全程不接触境内个人信息和重要信息，加工后的数据原路返回。在规则对接层面，临港明确了“分场景、分国别、分阶段”的工作思路，针对不同国家采取“一国一策、一业一策”的精准对接。
+在实操层面，“滴水智航”平台引入了AI分析团队进行初步评估，全流程在线辅助企业完成数据跨境负面清单和操作备案，并汇聚了70多家涵盖法律、财税、跨境支付等领域的第三方服务机构。
+围绕重点产业需求，AI出海场景共建的探索也正逐步展开。在智能汽车领域，中汽中心发布了“汽车出海服务平台”，整合法规研判、数据治理和跨境流通等服务。相关企业和机构共同启动“临港新片区汽车出海全球生态共建”，围绕“规则标准共研、基础设施共用、场景应用共创”深化合作，助力降低车企出海合规成本。
+在数字文化领域，中文在线发布“数字文化出海平台”，拟逐步开放知识产权、内容制作和全球发行等资源。当日，9个数字文化重点项目入驻临港相关园区，涵盖内容创作、技术工具、人才培养和产业服务等方向。
+作为一家帮助国内OPC及AIGC短剧漫剧企业在海外做发行的平台，上海雪窦山数字科技有限公司董事长严天琛表示，公司选择落地临港，核心原因在于临港具备完善的数据标注及数字文化出海支撑政策，并能通过各类通道帮助企业将产品销售至海外。目前，公司已服务国内近200家OPC，上架APP数量达1200多个，今年月度海外销售额已超1000万元。
+鲁斌表示，临港数据跨境2.0阶段目前“还是在探索过程中”，今年跑通的40多个案例仍处于链路打通的层面。后续临港将进一步扩大业务规模，同步完善算力网络与合规性保障，并通过合规服务前置，支撑企业更好地落地。
+责任编辑：是冬冬
+校对：施鋆
+澎湃新闻报料：021-962866
+澎湃新闻，未经授权不得转载
++1
+收藏
+我要举报
+#临港#AI出海#数据#合规</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.thepaper.cn/newsDetail_forward_34670613" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article>
+<article class="item" id="item-itm-20261207-6998">
+  <header>
+    <div class="meta">
+      <span class="badge">02</span>
+      <span class="score">57</span>
+      <span class="tag">行业动态</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">澎湃新闻 · 澎湃 › 财经 · 2026-12-07</span>
+      <span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">信息化·网安</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>渣打银行多个市场数字服务中断，全球网络安全引发关注</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>渣打银行多个市场数字服务中断，全球网络安全引发关注
+澎湃新闻记者 赵宇琦
+原创新闻
+2026-12-07 16:41
+来源：澎湃新闻
+∙ 金改实验室 &gt;
+听全文
+字号
+上周末，渣打银行多个市场的数字银行服务出现大范围中断。该行表示，正在实施额外的安全防护措施，期间暂时暂停部分市场的手机及网上银行服务。
+12月7日，据外媒报道，渣打银行表示此前在部分主要市场持续中断超过24小时的手机银行服务目前已恢复正常。该行在一封电子邮件中称，新加坡、印度、阿联酋、巴林、中国、肯尼亚、尼日利亚、加纳、博茨瓦纳、赞比亚以及中国香港等市场的手机银行服务均已恢复正常。不过，印度、新加坡以及中国香港等主要市场的网上银行服务仍受到影响。
+此次服务中断涉及亚洲和非洲多个市场。渣打银行在印度、巴基斯坦、新加坡、肯尼亚、博茨瓦纳以及中国香港等市场的网站均发布了数字服务维护通知。
+来源：渣打香港官网
+渣打银行新加坡于当地时间12月5日下午通过社媒发文称，网上银行和手机银行服务暂时无法使用。
+12月6日下午，渣打银行新加坡再次发布消息称，在进行“为了提高安全性的预防性维护”后，正在逐步恢复当地服务，首先恢复手机银行应用程序。
+近期，随着人工智能（AI）的发展，AI模型提升了系统漏洞的发现效率，也使企业面临更紧迫的修复压力。
+“当前企业正在进行大量系统更新，新的安全漏洞不断被发现，而每一次系统内部调整都可能带来意料之外的故障风险。”美国律师事务所Mayer Brown合伙人Justin Herring表示。
+Herring进一步指出，系统更新并不像更新手机软件一样简单。他表示：“更新某项内容后，必须检查是否破坏了其他功能，这需要大量测试。”
+美国合众银行首席信息安全官Ann Barron-DiCamillo则认为，AI和前沿模型正在帮助企业发现更多系统弱点，但单纯统计发现的漏洞数量已经不再是有意义的衡量指标。
+“网络安全团队需要弄清楚哪些漏洞暴露在外部环境中、能够被利用，以及这些漏洞与关键服务和更重大业务影响之间的联系。这才是更有效的时间投入方式。”她表示。
+亚洲金融机构近期接连出现了网络安全事件。
+此前，新加坡金融管理局（MAS）12月3日就Azalea投资管理公司和辉立证券（UOB Kay Hian）发生的网络安全事件发表声明称，两家机构此前遭遇未经授权的系统访问，导致客户个人信息泄露。MAS表示，相关事件反映出全球网络安全漏洞增加的趋势，借助AI工具，网络威胁行为者能够以更大的规模和更快的速度针对更多目标发起攻击。MAS已将金融行业提升至更高警戒级别，并正与金融机构合作，加强网络安全防护能力。
+韩国金融服务委员会（FSC）11月5日公布的数据显示，9月30日至11月3日，韩国共有37家金融机构报告40起网络攻击事件，涉及银行、证券、保险、储蓄银行及电子金融服务等多个领域，约47.3万条个人信息受到影响，包括客户姓名、居民登记号码和账户号码等信息。
+FSC表示，将加强金融业网络防御框架的措施，以更好地应对AI驱动的日益增长的黑客威胁。
+花旗集团首席执行官Jane Fraser此前11月在接受外媒采访时表示，理解近期一系列服务中断为何会让人感到“不安”，但全球技术系统正在进行的补丁更新规模，是以往的五到十倍。“而且，这种情况并非总能一帆风顺，这一点也不应该让任何人感到意外。”
+Fraser预计，随着技术系统升级和安全漏洞修补，未来一段时间仍可能出现更多服务中断和停机情况，但这些工作最终将增强系统韧性。“因为这些模型能力强大，如果落入不法分子手中，就可能成为一个问题。”
+责任编辑：葛佳
+图片编辑：陈飞燕
+澎湃新闻报料：021-962866
+澎湃新闻，未经授权不得转载
++1
+收藏
+我要举报</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.thepaper.cn/newsDetail_forward_34644060" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section><section class="chapter"><h2>数据要素与个人信息保护监管动态<span class="cnt">2 条</span></h2>
+<article class="item" id="item-itm-20261130-7892">
+  <header>
+    <div class="meta">
+      <span class="badge">03</span>
+      <span class="score">65</span>
+      <span class="tag">政策文件</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">中国政府网 · 国务院 › 政策 · 2026-11-30</span>
+      <span class="chip">数据要素</span><span class="chip">信息化·网安</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>跨境赌博防治条例</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>中华人民共和国国务院令
+第852号
+《跨境赌博防治条例》已经2026年10月23日国务院第100次常务会议通过，现予公布，自2027年1月1日起施行。
+总理  李强
+2026年11月23日
+跨境赌博防治条例
+第一章 总 则
+第一条 为了防范治理跨境赌博，保护中国公民和组织的财产安全，维护国家经济安全和社会稳定，制定本条例。
+第二条 本条例所称跨境赌博，包括以下情形：
+（一）在中国境内通过电话、视频等方式远程投注参与境外赌博场所赌博；
+（二）在中国境内通过赌博网站、应用程序等参与境外赌博；
+（三）中国公民赴境外参与赌博。
+在境外进行带有少量财物输赢的娱乐活动，不属于本条例规定的跨境赌博。
+第三条 任何组织、个人不得参与跨境赌博，不得组织、招揽、引诱中国公民参与跨境赌博，不得为跨境赌博提供资金服务、代理推广、技术运维等支持和协助。
+禁止利用体育赛事、娱乐游戏等方式实施跨境赌博。
+任何组织、个人不得组织中国公民赴其他国家或者地区从事与赌博相关的工作。
+第四条 跨境赌博防范治理工作贯彻总体国家安全观，坚持防治并重，注重精准防范、综合治理；坚持协同配合，促进跨行业、跨地域协作联动；坚持社会共治，加强宣传教育和社会监督。
+第五条 国务院建立健全跨境赌博防范治理有关工作协调机制，统筹协调跨境赌博防范治理工作。
+公安机关牵头负责跨境赌博防范治理工作。发展改革、电信、法治、财政、商务、文化和旅游、金融管理、海关、市场监督管理、网信、移民管理等部门按照职责分工，负责跨境赌博防范治理相关工作。
+县级以上地方人民政府负责本行政区域内跨境赌博防范治理工作。
+第六条 国家加强与其他国家和地区的沟通协调，在信息交流、调查取证、涉案人员遣返、资产追回等方面，加强跨境赌博防范治理国际执法司法合作和司法协助。
+第七条 国务院外交部门会同有关部门推动和促请有关国家或者地区采取有效措施，预防、制止和惩治针对中国公民招赌吸赌等行为，积极维护国家利益，保护中国公民和组织的财产安全。
+有关国家或者地区对针对中国公民招赌吸赌等行为未采取有效措施，造成严重后果的，中国政府有关部门可以依法采取相应措施。
+第二章 出境管理
+第八条 商务、文化和旅游、移民管理等有关部门应当依照职责，加强对外劳务合作、旅游、出境管理等领域监管，防范以务工、商务、旅游、培训等名义赴境外参与赌博。
+第九条 国务院公安部门会同外交、文化和旅游等有关部门对其他国家或者地区存在针对中国公民招赌吸赌等情形的区域、场所进行风险评估。国务院文化和旅游部门会同有关部门结合风险评估情况，确定跨境赌博风险较高的区域、场所，按照国家有关规定采取暂停或者终止相关旅游活动等管控措施。
+第十条 旅行社、在线旅游经营者及其从业人员不得组织、招揽、引诱旅游者参与跨境赌博，不得安排旅游者参观或者参与和跨境赌博有关的项目、活动。
+旅行社、在线旅游经营者及其从业人员应当严格落实本条例第九条规定的管控措施要求，不得发布、提供包含跨境赌博风险较高的区域、场所的旅游产品、服务，不得组团前往相关区域、场所旅游。
+第十一条 旅行社、在线旅游经营者和其他从事出境入境中介服务的机构发现跨境赌博违法犯罪线索的，应当及时向公安机关或者有关主管部门报告。
+第十二条 对于因跨境赌博被处以行政拘留、受到刑事处罚的人员，设区的市级以上公安机关根据其违法犯罪情况和预防违法犯罪的需要，可以决定自处罚执行完毕之日起6个月至3年内不准其出境，并通知移民管理机构执行。
+第三章 信息治理
+第十三条 电信、网信、公安等有关部门应当依照职责，加强对下列行为的监管，防止涉赌信息的发布、传播：
+（一）利用网络制作、复制、发布、传播赌博网站链接、赌博应用程序或者相关推广信息等涉赌信息；
+（二）设立用于实施跨境赌博的网站、通讯群组；
+（三）其他为跨境赌博提供代理推广、技术运维等行为。
+第十四条 为应用程序提供封装、分发服务的，应当登记并核验应用程序开发运营者的真实身份信息，核验应用程序的功能、用途，防止赌博应用程序的发布、传播。
+电信业务经营者、互联网服务提供者应当按照国家有关规定对分发平台以外途径下载传播的赌博应用程序重点监测、及时处置。
+第十五条 禁止为赌博网站提供域名解析、域名跳转、网址链接转换服务。
+提供域名解析、域名跳转、网址链接转换服务的，应当按照国家有关规定，核验域名注册、解析信息和互联网协议地址的真实性、准确性，规范域名跳转，记录并留存所提供相应服务的日志信息，支持实现对解析、跳转、转换记录的溯源。
+第十六条 电信业务经营者、互联网服务提供者应当按照国家有关规定，落实网络安全责任，加强涉赌信息监测识别和处置，履行合理注意义务。电信业务经营者、互联网服务提供者发现涉赌信息的，应当立即停止传输该信息，采取消除等处置措施，保存有关记录，并及时向电信、网信、公安等有关部门报告。
+电信、网信、公安等有关部门发现涉赌信息的，应当要求电信业务经营者、互联网服务提供者及时采取处置措施。对于境外赌博网站、赌博应用程序，国家网信部门和有关部门应当通知有关机构依法统一采取技术措施和其他必要措施阻断传播。
+第十七条 公安机关办理跨境赌博案件依法调取证据的，电信业务经营者、互联网服务提供者应当及时提供技术支持和协助。
+第四章 资金治理
+第十八条 金融管理、公安、网信、市场监督管理等有关部门应当依照职责，加强对下列行为的监管，防范涉赌资金转移：
+（一）搭建或者通过非法平台等为跨境赌博提供资金支付、结算、担保；
+（二）通过虚假贸易、虚假交易等方式协助转移资金；
+（三）利用虚拟货币转移资金；
+（四）其他为跨境赌博提供资金服务的行为。
+第十九条 银行业金融机构、非银行支付机构应当落实客户尽职调查要求，针对跨境赌博特征，建立完善异常账户、可疑交易等监测机制，并按规定向反洗钱监测分析机构提交可疑交易报告。根据风险情况，采取核实交易情况、重新核验身份、限制或者中止有关业务等必要的处置措施。
+银行业金融机构、非银行支付机构发现跨境赌博违法犯罪线索的，应当及时向公安机关或者有关主管部门报告。
+第二十条 银行业金融机构、非银行支付机构应当建立开立企业账户异常情形的风险防控机制，金融管理、电信、市场监督管理、税务等有关部门建立开立企业账户相关信息共享查询系统，提供联网核查服务。
+经营主体登记机关应当依法对企业实名登记履行身份信息核验职责，按照国家有关规定对登记事项进行监督管理，为银行业金融机构、非银行支付机构进行客户尽职调查等提供便利。
+第五章 综合治理
+第二十一条 公安机关会同有关部门建立监测处置信息相互通报制度，加强防范治理跨境赌博部门间信息共享与协同配合。
+县级以上地方人民政府应当组织协调有关部门开展综合治理。
+第二十二条 地方各级人民政府和有关部门应当加强跨境赌博防范治理宣传教育，增强宣传教育的针对性、精准性，加强对边境地区居民、出境游客拒赌反赌的宣传教育，增强公众的拒赌反赌意识。
+报刊出版单位、通讯社、广播电台、电视台等新闻媒体和网络信息服务提供者，应当有针对性地开展跨境赌博防范治理宣传教育。
+从事出境入境中介服务的机构、电信业务经营者、互联网服务提供者、银行业金融机构、非银行支付机构应当对服务对象、从业人员开展跨境赌博防范治理宣传教育，在相关业务活动中对拒赌反赌作出提示。
+第二十三条 国务院公安、金融管理、电信等部门和国家网信部门应当加强跨境赌博有关监测处置技术措施建设。
+国家鼓励电信业务经营者、互联网服务提供者、银行业金融机构、非银行支付机构及有关科研机构研究开发跨境赌博监测、识别和阻断技术。
+第二十四条 依据本条例第十四条、第十六条、第十九条规定，对涉赌异常情形采取处置措施的，应当向被处置对象告知处置原因、救济渠道及需要提交的资料等事项，被处置对象可以向作出决定或者采取措施的部门、单位提出申诉。作出决定或者采取措施的部门、单位应当建立完善申诉渠道，及时受理申诉并核查，核查通过的，应当即时解除有关措施。
+第二十五条 任何组织、个人有权举报跨境赌博违法犯罪行为，接到举报的部门应当依法及时处理，对提供有效信息的举报人依照规定给予奖励和保护。
+第六章 法律责任
+第二十六条 违反本条例规定，有下列情形之一，尚未构成犯罪的，依照《中华人民共和国治安管理处罚法》第八十二条的规定处罚：
+（一）在中国境内通过电话、视频等方式远程投注参与境外赌博场所赌博，赌资较大的；
+（二）在中国境内通过赌博网站、应用程序等参与境外赌博，赌资较大的；
+（三）中国公民赴境外参与赌博，结算地在中国境内，赌资较大的；
+（四）中国公民使用中国境内资金赴境外参与赌博，赌资巨大，造成严重后果的；
+（五）以营利为目的，在中国境内组织、招揽、引诱中国公民参与跨境赌博的；
+（六）以营利为目的，在中国境内为跨境赌博提供支持和协助的。
+第二十七条 违反本条例规定，组织中国公民赴其他国家或者地区从事与赌博相关工作的，依照《对外劳务合作管理条例》的规定处罚。
+第二十八条 旅行社、在线旅游经营者及其从业人员违反本条例第十条第一款规定的，依照《中华人民共和国旅游法》等有关规定处罚。
+旅行社、在线旅游经营者及其从业人员违反本条例第十条第二款规定的，由文化和旅游部门责令改正，给予警告、通报批评，没收违法所得，并处2万元以上20万元以下罚款；情节严重的，责令停业整顿或者吊销旅行社业务经营许可证，并处20万元以上100万元以下罚款；对直接负责的主管人员和其他直接责任人员，处2万元以上20万元以下罚款。
+第二十九条 违反本条例规定，电信业务经营者、互联网服务提供者有下列情形之一的，由电信、网信、公安等部门依照职责责令改正，给予警告、通报批评，或者处5万元以上50万元以下罚款；情节严重的，处50万元以上500万元以下罚款，并可以由有关主管部门责令暂停相关业务、停业整顿、关闭网站或者应用程序、吊销相关业务许可证或者吊销营业执照；对直接负责的主管人员和其他直接责任人员，处2万元以上20万元以下罚款：
+（一）未按照国家有关规定，核验域名注册、解析信息和互联网协议地址的真实性、准确性，规范域名跳转，或者记录并留存所提供相应服务的日志信息的；
+（二）未登记核验应用程序开发运营者的真实身份信息或者未核验应用程序的功能、用途，为其提供应用程序封装、分发服务的；
+（三）拒不依法为查处跨境赌博违法犯罪提供技术支持和协助的。
+违反本条例规定，电信业务经营者、互联网服务提供者对涉赌信息未停止传输、采取处置措施、保存有关记录的，依照《中华人民共和国网络安全法》等有关规定处罚。
+第三十条 违反本条例规定，银行业金融机构、非银行支付机构未履行客户尽职调查义务，或者未履行对异常账户、可疑交易的风险监测和有关处置义务的，依照《中华人民共和国反洗钱法》等有关规定处罚。
+第三十一条 违反本条例规定，未履行有关报告义务的，依照有关法律、行政法规的规定处罚；其他法律、行政法规没有规定的，由有关主管部门给予警告、通报批评；造成严重后果的，处5万元以上50万元以下罚款。
+第三十二条 依照本条例规定负责跨境赌博防范治理工作的部门及其工作人员不履行或者不正确履行本条例规定职责的，由其主管部门或者有关机关责令改正；造成不良后果或者影响的，对负有责任的领导人员和直接责任人员依法给予处分。
+第三十三条 违反本条例规定，对他人合法权益造成损害的，依法承担民事责任；构成犯罪的，依法追究刑事责任。
+第七章 附 则
+第三十四条 本条例自2027年1月1日起施行。</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.gov.cn/zhengce/content/202611/content_7087643.htm" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article>
+<article class="item" id="item-itm-20261201-4287">
+  <header>
+    <div class="meta">
+      <span class="badge">04</span>
+      <span class="score">56</span>
+      <span class="tag">征求意见</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">全国网络安全标准化技术委员会 · TC260 › 标准动态 · 2026-12-01</span>
+      <span class="chip">数据要素</span><span class="chip">信息化·网安</span>
+    </div>
+    <h3>2026-12-01 关于征集ISO/IEC JTC1/SC27、SC44网络安全及隐私保护国际标准提案的通知</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>关于征集ISO/IEC JTC1/SC27、SC44网络安全及隐私保护国际标准提案的通知
+发布时间：
+2026-12-01
+各有关单位:
+ISO/IECJTC1/SC27(以下简称“SC27”)是国际上专门负责网络安全领域标准研制工作的技术组织,具体负责开展信息安全、网络安全和隐私保护领域的国际标准研制工作。ISO/IECJTC1/SC44(以下简称“SC44”)具体负责通过对产品、商品和服务的设计,通过隐私设计及数据保护设计开展消费者保护的国际标准研制工作。全国网络安全标准化技术委员会(以下简称“网安标委”)承担SC27及SC44国内技术业务工作,负责统筹协调和组织参加网络安全及隐私保护领域国际标准化活动。
+为继续推进我国网络安全及隐私保护国际标准化工作,鼓励更多相关领域技术和应用领域优秀实践经验以及科研项目标准成果向国际输出,网安标委秘书处现组织开展SC27和SC44国际标准提案(以下简称“提案”)征集工作,面向网络安全及隐私保护领域产学研用等相关单位征集提案,具体申报要求如下:
+(一)提案申报单位应在相关领域具有较强研究能力和丰富实践经验;
+(二)提案应有标准化相关基础,提案研究内容、范围和拟解决的问题清晰明确;
+(三)提案应具有通用性,并充分论证其技术成果与国内外同类技术比较的优势特点和推广价值,与现有该领域国际标准间的关系,以及提案提出后对国内外技术发展和行业带来的预期影响和效益;
+(四)提案标准文本内容应完整规范,具有一定成熟度。
+请有意申报提案单位,使用中文填写《ISO/IECJTC1/SC27(或SC44)国际标准提案信息表》(见附件1)、《国际标准新工作项目提案审核表》(见附件2)、《提交IEC或ISO/IECJTC1国际标准提案论证报告》(见附件3)、《关于承担网络安全国际标准提案的承诺书》(见附件6),并加盖单位公章;使用中英文分别填写《新工作项目提案表格(FORM04)》(见附件4)、《国际标准中英文草案》(见附件5)。上述齐套纸质材料原件请于2026年12月18日下班前邮寄至秘书处,电子版材料发送至秘书处邮箱(liuzh1@cesi.cn;zhoujh@cesi.cn)。秘书处将按照《网络安全国际标准化活动管理办法》有关评审程序进行审查后,遴选出符合要求的提案,上报国家标准委。
+联系人:刘梓含18601352128liuzh1@cesi.cn
+周佳杭15210870209zhoujh@cesi.cn
+邮寄地址:北京东城区安定门东大街1号(100007)
+附件:
+1.ISO/IECJTC1/SC27(或SC44)国际标准提案信息表(单位公章)
+2.国际标准新工作项目提案审核表(单位公章)
+3.提交IEC或ISO/IECJTC1国际标准提案论证报告(单位公章)
+4.中英文填写“新工作项目提案表格(FORM04)”
+5.国际标准中英文草案
+6.关于承担网络安全国际标准提案的承诺书(单位公章)
+全国网络安全标准化技术委员会秘书处
+2026年12月1日
+附件：
+27年3月新提案征集-SC44.zip
+27年3月新提案征集-SC27.zip
+分享到：
+微信分享“扫一扫”</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.tc260.org.cn/tc260/tzgg/202612/48b510ff68e448fab4e435834260a47f.shtml" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section><section class="chapter"><h2>数字建造与行业应用监管动态<span class="cnt">1 条</span></h2>
+<article class="item" id="item-itm-20261202-8295">
+  <header>
+    <div class="meta">
+      <span class="badge">05</span>
+      <span class="score">59</span>
+      <span class="tag">政策文件</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">国家数据局 · 国家数据局官网 › 政策发布 · 2026-12-02</span>
+      <span class="chip">数字建造平台</span><span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">信息化·网安</span>
+    </div>
+    <h3>住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>住房城乡建设部等9部门关于
+实施“人工智能+城市治理”行动的意见
+建办〔2026〕71号
+各省、自治区、直辖市住房城乡建设厅（委、管委）、发展改革委、网信部门、教育厅（委）、工业和信息化主管部门、财政厅（局）、交通运输厅（局、委）、应急管理厅（局）、数据管理部门，新疆生产建设兵团住房城乡建设局、发展改革委、网信办、教育局、工业和信息化局、财政局、交通运输局、应急管理局、数据局：
+为贯彻落实党中央、国务院关于深入实施“人工智能+”行动的决策部署，积极探索面向未来的智慧城市管理模式，大力实施“人工智能+城市治理”行动，加快建设便捷高效的智慧城市，提出以下意见。
+一、总体要求
+以习近平新时代中国特色社会主义思想为指导，深入贯彻落实中央城市工作会议精神，践行人民城市理念，坚持应用牵引、场景驱动，强化标准引领，加快城市房屋建筑和市政设施基础信息库和行业高质量数据集建设，创新应用一批高水平、自主可控的行业大模型和智能体，推动人工智能与城市治理广泛深入融合，与好房子、好小区、好社区、好城区建设协同增效，更好服务现代化人民城市建设。
+到2030年，建成一批“人工智能+城市治理”标志性创新工程，打造一批高水平、自主可控的“城市治理智能体”，总结一批创新民生服务的新场景，形成一批高水平运营、高效能治理、可持续可复制的城市治理新模式，推动构建“人工智能+城市治理”平台体系，逐步建成功能完备、高效协同、经济实用、科学规范的“人工智能+城市治理”生态体系。
+二、提升城市智慧高效治理水平
+（一）加快城市感知能力数智化升级。按照统一规划、集约高效、急用先行、有序推进原则，实施城市基础设施数字化改造。围绕城市基础设施生命线安全工程、市政交通、公共空间等重点领域开展城市数字更新，按需部署泛在智能感知终端，构建“天、空、地、体”立体化智能感知体系，实现“天上看、地上查、网上管”。积极稳妥推进感知数据与城市智能中枢对接，做好与城市运行安全、安全生产、消防安全、交通管理、应急指挥等核心场景深度适配，为实时感知、动态监测、智能预警提供基础支撑。进一步加大5G轻量化（5G RedCap）部署力度，拓展移动物联网覆盖范围。
+（二）协同构建高质量数据集。建立健全跨部门、跨层级的城市治理数据汇聚治理与动态更新机制，制定统一的数据标准与接口规范，形成城市治理数据资源“一本账”。深化城市房屋建筑、市政设施等领域数据治理，建设城市更新、工程监管、城市房屋建筑和市政设施管理等高质量数据集。夯实数据跨部门、跨层级共享基础，分类建设城市交通、社会治安、安全生产、应急指挥与防灾减灾救灾等行业高质量数据集。持续推进城市运行管理、交通运行感知、公共安全防控、应急指挥调度、生态环境监测等行业数据整合共享。
+（三）完善城市信息模型（CIM）平台。推进CIM平台迭代升级，打造集约统一、数据融合、高效协同的城市数字底座。依托房屋建筑统一代码制度，推动安全可靠建筑信息模型（BIM）、物联网（IoT）数据与CIM平台对接，构建智慧城市基础通用模型数据集及人工智能平台，打造高精度、可交互的城市虚拟映射空间，逐步实现房屋建筑“一码一模一源”。推动将城市体检数据、城建档案数字化等工作成果纳入CIM平台，建设国家房屋建筑和市政设施基础信息库，并与城市感知系统、基础数据库深度融合，提升模型轻量化技术支撑能力。统筹城市运行管理服务平台与CIM平台建设，强化全量数据治理与动态融合能力，实现信息共享、分级监管、协同联动。重点拓展CIM平台在城市体检、城市更新、政务服务、公共卫生、应急管理、智慧交通、智慧文旅、低空经济等领域的深度应用。
+（四）提高城市安全韧性水平。深入推进城市基础设施生命线安全工程建设，在对燃气、供水、排水、热力、桥梁、隧道、管廊等设施科学布设物联感知设备的基础上，探索应用人工智能、大数据等技术，加强风险隐患监测分析，健全风险预警和处置机制，持续增强城市运行风险防控能力。推动人工智能在公共安全方面的应用，构建城市安全态势智能感知、综合应急动态管控、案事件智能研判等实战应用体系。推进城市安全风险监测智能预警体系建设，开展极端天气快速研判、巨灾风险评估、灾害事故模拟推演、应急资源智能调度、工程安全隐患识别等工作，提升防灾减灾救灾实战效能。强化人工智能装备应用，推动无人机、机器人在工程建设、城市安全、应急救援等领域规模化应用，全面系统提升城市安全韧性水平。
+三、创新人工智能赋能应用
+（五）拓展为民服务应用场景。加快“一网通办”智能转型，充分发挥“人、房、企”数据汇集优势，推动人工智能支撑政务服务智能受理、要件审查、内容校核和风险提示，推广智能填表、资料自动核验等应用。加快智慧城市无人体系建设，夯实全域感知与数字孪生技术基础。推动智慧城市和智能网联汽车协同发展，深化交通拥堵治理，推动交通流量实时预测、公交优先调度等场景规模化应用，提升城市规划、建设与治理环节智能化水平。推动人工智能赋能“好房子”建设，提升居住智能化水平。积极探索社区党组织领导下的居民委员会、业主委员会、物业服务企业协调运行新模式，以人工智能赋能物业服务提质增效。结合完整社区、无障碍环境建设等，推动开展社区安防、物业服务、便民设施等智能化改造，发展房车网融合新能源、居家机器人、环卫机器人等个性化服务应用。建设便民惠民智慧生活服务圈，提高社区治理数字化、智能化水平。
+（六）完善城市智能运行体系。建立健全城市管理统筹协调机制，深化城市运行“一网统管”建设，完善城市运行监测、事件流转处置、指挥调度、决策支持等功能，推进“高效处置一件事”覆盖城市运行管理重点场景。聚焦房屋全生命周期安全管理，智能监测“人房地钱”信息，重点推进房地产信息与风险提示、老旧房屋结构安全智能监测、历史建筑数字化保护、城市体检智能诊断与更新决策辅助等场景落地。推动数据跨部门跨层级共享和业务协同，打造指挥调度平台，完善覆盖城市运行、公共安全、应急联动等领域的城市运行体征指标体系，实现城市运行态势一屏统览、一体调度、协同处置。
+（七）培育“人工智能+”发展新生态。加快构建人工智能产学研用协同创新体系，培育城市治理领域人工智能应用服务商，培育和拓展具身智能、低空经济在智能建造、城市治理等领域应用场景。鼓励建筑、房地产、制造等传统产业数智化转型升级，支持企业在生产经营中深度集成人工智能技术，建设行业大模型和企业智能体。深化人工智能赋能绿色低碳发展，推动水环境智慧监测、碳足迹模拟等与城市治理业务场景深度融合。开展“宽带提质”专项行动，将光纤到房间（FTTR）室内布线要求纳入“好房子”建设要求，加快制定全屋组网技术方案，提升家庭宽带接入能力。常态化推进“高效办成一件事”，推动人工智能在水电气热、衣食住行等民生实事的应用。发展全屋智能，强化人工智能在房屋交易、物业运维等方面应用，打造高品质城市生活空间。
+（八）有序推进数据资源开发利用。加强智能算力互联互通和供需匹配，按照国家有关规定开展“人工智能+城市治理”专业大模型安全评估，并建立健全算法备案管理机制。稳步推进数据集安全开发与授权运营，支撑住房城乡建设、交通、工业和信息化、应急管理等重点领域行业大模型研发训练，以高质量数据供给释放数据要素价值。充分发挥城市场景富集优势，安全有序引入社会资本参与治理场景建设运营。推动各类数据资源高效流通、产品服务协同复用，在保障数据安全基础上，探索建立公共数据资源开发利用机制。
+四、保障支持措施
+（九）强化创新引领的技术保障支撑。建设“人工智能+城市治理”智能社会治理实验基地和联合实验室，探索“人工智能+城市治理”应用创新，在确保数据安全的前提下，探索“数据不出域”等开发模式。探索建设“模数共振”空间等新型载体，支撑人工智能模型训练与应用，有效利用跨主体数据资源。加速技术研发、工程实现与产品落地一体化协同发展。充分发挥产业联盟、标准化组织作用，加快完善“人工智能+城市治理”制度体系和标准框架。鼓励企业参与国家人工智能开源社区建设，在符合安全要求的前提下，推动共性技术成果共建共享。
+（十）健全多元投入的资金支持机制。坚持问题导向、量力而行、循序渐进，严格规范智慧城市相关项目审批，确保财政资金发挥积极效应。统筹利用现有资金渠道，对符合条件的关键技术攻关、重大项目建设、试点等给予支持。开展“人工智能+城市治理”试点城市建设。鼓励各地探索多渠道投入机制，积极引导创业投资基金、社会资本参与场景开发与运营。支持金融机构与城市治理部门在依法合规、风险可控前提下加强合作，创新符合数据要素特征的金融产品和服务，推动形成投融资良性互动、市场稳健运行的健康生态。
+（十一）夯实产教融合的人才保障根基。支持高校、职业学校设置“人工智能+城市治理”交叉学科和专业，探索开展建筑学、土木工程、城乡规划等传统学科的人工智能方向改革。鼓励企业与高校、科研院所共建实验室和实训基地，加强人工智能技术开发、数据分析、数据合规等复合型人才培养，提升既有业务与人工智能技术的融合能力。
+（十二）筑牢可信可控的安全保障体系。依托城市可信数据空间建设，构建覆盖数据流通全链条的信任体系。建立健全人工智能应用安全监测、伦理治理、风险预警、应急响应机制，强化政府引导与行业自律。加强重要数据和核心模型的安全管理，建立安全审查和风险评估机制。严格落实网络和数据安全相关法律法规，加强网络安全管理和技术防护措施，深化密码技术应用。
+住房城乡建设部、国家发展改革委、中央网信办、教育部、工业和信息化部、财政部、交通运输部、应急管理部、国家数据局等部门将加强统筹协调，推进规则制定与成效评估，及时总结可复制、可推广的经验做法。各地要结合实际建立健全高层级推进机制，大力实施“人工智能+城市治理”行动，加大应用场景开放力度，将高价值场景应用成效纳入相关评价体系。鼓励京津冀、长三角、粤港澳大湾区等重点城市群率先探索协同治理新模式，构建集成高效、科学会商的联合治理新格局。
+住房城乡建设部
+国家发展改革委
+中央网信办
+教育部
+工业和信息化部
+财政部
+交通运输部
+应急管理部
+国家数据局
+2026年11月19日
+（此件主动公开）
+附件：</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.nda.gov.cn/sjj/zwgk/zcfb/1202/20261202193631146753972_pc.html" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section>
+
+<div class="card">
+  <h2>下一步工作建议</h2>
+  <ol class="excl"><li class='muted'>无可自动汇总的建议。</li></ol>
+  <div class="figcap">以上为按入选条目自动汇总的跟踪提示，落实情况需人工确认，本报告不主张任何事项已完成。</div>
+</div>
+
+<div class="card">
+  <h2>附录：本期信息索引（含未入选条目）</h2>
+  <table><thead><tr><th>#</th><th>标题</th><th>日期</th><th>类型</th><th>发布主体</th>
+  <th>相关度</th><th>核验状态</th><th>结果</th></tr></thead><tbody><tr class="in"><td>1</td><td class="t">跨境赌博防治条例</td><td>2026-11-30</td><td>政策文件</td><td>中国政府网</td><td>65</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>2</td><td class="t">住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见</td><td>2026-12-02</td><td>政策文件</td><td>国家数据局</td><td>59</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>3</td><td class="t">数据不出境，智能卖全球：临港推出“境内计算、境外交付”的AI出海新模式</td><td>2026-12-10</td><td>行业动态</td><td>澎湃新闻</td><td>57</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>4</td><td class="t">渣打银行多个市场数字服务中断，全球网络安全引发关注</td><td>2026-12-07</td><td>行业动态</td><td>澎湃新闻</td><td>57</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>5</td><td class="t">2026-12-01 关于征集ISO/IEC JTC1/SC27、SC44网络安全及隐私保护国际标准提案的通知</td><td>2026-12-01</td><td>征求意见</td><td>全国网络安全标准化技术委员会</td><td>56</td><td>待核验</td><td>入选</td></tr><tr class="out"><td>6</td><td class="t">2026-12-10 网络安全国家标准基础知识培训活动在北京顺利举办</td><td>2026-12-10</td><td>征求意见</td><td>全国网络安全标准化技术委员会</td><td>54</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>7</td><td class="t">玉渊谭天丨人工智能时代的中国经济如何走？</td><td>2026-12-09</td><td>行业动态</td><td>澎湃新闻</td><td>52</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>8</td><td class="t">当美国民众在抗议数据中心建设浪潮时，他们在抗议些什么</td><td>2026-11-28</td><td>行业动态</td><td>澎湃新闻</td><td>49</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>9</td><td class="t">余承东不再负责盘古大模型？华为相关人士：说法不实，并无所谓“调整”一说</td><td>2026-12-09</td><td>行业动态</td><td>澎湃新闻</td><td>46</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>10</td><td class="t">元宇宙领域首个国标立项！我国将建立全国统一数字人身份标识体系</td><td>2026-12-09</td><td>行业动态</td><td>澎湃新闻</td><td>46</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>11</td><td class="t">关税与供应链本土化推高成本，北美电池组价格涨幅全球最大</td><td>2026-12-02</td><td>行业动态</td><td>澎湃新闻</td><td>44</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>12</td><td class="t">图表：拟服务超2万家 人工智能赋能中小企业全国行启动</td><td>2026-12-02</td><td>政策文件</td><td>中国政府网</td><td>40</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>13</td><td class="t">多平台已下架“纸质短剧”，法律人士：仍处于监管灰色地带</td><td>2026-11-28</td><td>行业动态</td><td>澎湃新闻</td><td>38</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>14</td><td class="t">携手SpaceX打造太空数据中心，英伟达密集披露多项业务进展</td><td>2026-12-01</td><td>行业动态</td><td>澎湃新闻</td><td>34</td><td>待核验</td><td>未入选</td></tr></tbody></table>
+  <h3>排除清单（9 条，如实列示）</h3><ul class="excl"><li><b>2026-12-10 网络安全国家标准基础知识培训活动在北京顺利举办</b>（54 分）— 相关度 54 低于阈值 55</li><li><b>玉渊谭天丨人工智能时代的中国经济如何走？</b>（52 分）— 相关度 52 低于阈值 55</li><li><b>当美国民众在抗议数据中心建设浪潮时，他们在抗议些什么</b>（49 分）— 相关度 49 低于阈值 55</li><li><b>余承东不再负责盘古大模型？华为相关人士：说法不实，并无所谓“调整”一说</b>（46 分）— 相关度 46 低于阈值 55</li><li><b>元宇宙领域首个国标立项！我国将建立全国统一数字人身份标识体系</b>（46 分）— 相关度 46 低于阈值 55</li><li><b>关税与供应链本土化推高成本，北美电池组价格涨幅全球最大</b>（44 分）— 相关度 44 低于阈值 55</li><li><b>图表：拟服务超2万家 人工智能赋能中小企业全国行启动</b>（40 分）— 相关度 40 低于阈值 55</li><li><b>多平台已下架“纸质短剧”，法律人士：仍处于监管灰色地带</b>（38 分）— 相关度 38 低于阈值 55</li><li><b>携手SpaceX打造太空数据中心，英伟达密集披露多项业务进展</b>（34 分）— 相关度 34 低于阈值 55</li></ul>
+</div>
+
+<div class="notebox">
+  <h3>编制说明与真实性声明</h3>
+  <p>1. 选取方式：2026年11月26日至2026年12月10日（回溯 15 天）窗口内共
+     14 条，按相关度 ≥55 自动选取
+     5 条，未设逐条勾选或"确认入报告"。</p>
+  <p>2. 排除情况：共排除 9 条，其中未核验/演示
+     0 条、低于阈值 9 条；
+     正式模式下未核验条目一律不入报。</p>
+  <p>3. 日期口径：日期口径：本期入选条目的发布日期依据为列表页明确标注 5 条、按上下文推断 0 条、来源未知（旧条目默认） 0 条、人工录入或订正 0 条；发布日期依据仅说明该日期的记录来源与可信度，不等于条目已完成核验，核验状态以逐条标注为准。</p>
+  <p>4. 数据口径：示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用；图表由本报告数据实时生成，未引用任何外部官方统计。</p>
+  <p>5. 免责：本报告由合规洞察工具自动生成，其中的解读与建议为工具生成的分析参考，不构成法律意见；规范依据以官方发布文本为准，未能核验的依据未在本报告中声称已核对。</p>
+  
+  <p class="muted">生成时间 2026-12-10 15:21 · 文本版（Word）与本可视化版由同一份报告模型渲染，内容同源。</p>
+</div>
+
+</div></body></html>
