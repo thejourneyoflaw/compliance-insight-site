@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合监管动态 · 合规洞察报告（可视化版）</title>
+<style>
+:root{--bg:#faf9f6;--ink:#13191c;--sub:#5b6b70;--faint:#8a969a;--line:#dfe4e1;--gold:#b8873a;
+--gold-soft:#f5eedd;--coral:#d86a52;--coral-deep:#b3402a;--card:#ffffff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;line-height:1.75}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 80px}
+.cover{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);
+border-radius:0 0 14px 14px;padding:44px 40px 34px;text-align:center;margin-bottom:18px}
+.cover .kicker{font-size:12px;letter-spacing:6px;color:var(--gold);font-weight:700}
+.cover h1{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:30px;line-height:1.45;margin:14px 0 4px;letter-spacing:.5px}
+.cover h2{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:22px;font-weight:700;letter-spacing:4px}
+.cover .issue{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:15px;color:var(--sub);margin-top:10px}
+.cover .meta{font-size:12.5px;color:var(--faint);margin-top:6px}
+.mode{display:inline-block;margin-top:14px;font-size:12px;border-radius:999px;padding:3px 12px;font-weight:700}
+.mode.warn{background:#fae9e4;color:var(--coral-deep)} .mode.ok{background:#eaf3ec;color:#3d7a52}
+.warn{background:#fae9e4;border:1px solid #f0c4b9;color:#8f3220;border-radius:10px;
+padding:12px 16px;font-size:13px;line-height:1.8;margin:0 0 18px;text-align:left}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+.stat-n{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:30px;font-weight:700;color:var(--gold)}
+.stat-l{font-size:12.5px;font-weight:700;margin-top:2px}
+.stat-s{font-size:11px;color:var(--faint)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.card h2,.chapter h2{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.cnt{font-size:12px;color:var(--faint);font-weight:400}
+.figcap{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.7}
+.note{font-size:11.5px;color:var(--coral-deep);background:#fae9e4;border-radius:8px;padding:6px 10px;margin-top:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.item header{border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--sub)}
+.badge{background:var(--ink);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700}
+.score{color:var(--gold);font-weight:800;font-size:14px}
+.tag{background:var(--gold-soft);color:var(--gold);border-radius:5px;padding:1px 8px;font-weight:600}
+.veri{border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}
+.chip{border:1px solid var(--line);background:#f7f8f6;border-radius:999px;padding:1px 9px;font-size:11px;color:var(--sub)}
+.item h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:17.5px;line-height:1.6;margin-top:9px}
+.blk{margin-bottom:13px}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:2px;color:var(--gold);margin-bottom:5px}
+.blk p{font-size:13.5px;color:#202a2f;text-align:justify}
+.blk ul{font-size:13.5px;padding-left:20px;color:#202a2f}
+.blk li{margin-bottom:4px}
+.blk.tech{background:#f7f8f6;border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+.quote{background:#eaf3ec;border-left:3px solid #3d7a52;padding:9px 13px;border-radius:0 8px 8px 0;
+font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:13px;color:#2f5f40;margin-bottom:8px}
+.quote .loc{display:block;font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-size:11px;color:#5f8a6d;margin-top:4px}
+.cite{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;padding:6px 0;
+border-bottom:1px dashed var(--line)}
+.tag.ok{background:#eaf3ec;color:#3d7a52} .tag.warn{background:var(--gold-soft);color:var(--gold)}
+.tag{border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.srcrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;
+border-top:1px dashed var(--line);padding-top:11px}
+.srcbtn{background:var(--gold);color:#fff;border-radius:8px;padding:7px 15px;font-size:13px;font-weight:600}
+.srcbtn:hover{filter:brightness(.94);text-decoration:none}
+.srcbtn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.muted{color:var(--faint)}
+.empty{padding:34px;text-align:center;color:var(--sub)}
+.excl{font-size:12.5px;color:var(--sub);padding-left:20px;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f2f4f1;font-weight:700}
+td.t{max-width:340px}
+tr.out td{color:var(--faint)}
+.h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:16px;margin:18px 0 8px}
+.notebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:13px;color:var(--sub)}
+.notebox h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:16px;color:var(--ink);margin-bottom:8px}
+.notebox p{margin-bottom:8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cover{padding:30px 20px}}
+@media print{body{background:#fff}.card,.item,.cover,.stat{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<div class="cover">
+  <div class="kicker">合规洞察 · 可视化版</div>
+  <h1>综合监管动态</h1>
+  <h2>合规洞察报告</h2>
+  <div class="issue">（未编号期次）</div>
+  <div class="meta">监测窗口：2026年12月10日至2026年12月24日 ｜ 本期信息截至2026年12月24日 ｜ 生成时间：2026-12-24 07:22</div>
+  <div class="meta">报告模式：演示/工作稿（含待核验条目）</div>
+  <span class="mode warn">含待核验条目</span>
+</div>
+
+<div class="warn">本报告为**含待核验条目的演示/工作稿**：窗口内 20 条尚未完成原文核验，全部条目已逐条标注「待核验·演示内容」，未经核验不得对外作为当期监管动态引用；切换正式模式后这 20 条将被排除。</div>
+
+<div class="stats"><div class="stat"><div class="stat-n">20</div><div class="stat-l">窗口内条目</div><div class="stat-s">回溯窗口全部条目</div></div><div class="stat"><div class="stat-n">4</div><div class="stat-l">自动入选</div><div class="stat-s">相关度阈值 55</div></div><div class="stat"><div class="stat-n">20</div><div class="stat-l">未核验/演示</div><div class="stat-s">正式模式将排除</div></div><div class="stat"><div class="stat-n">62.8</div><div class="stat-l">平均相关度</div><div class="stat-s">入选条目均分</div></div></div>
+
+<div class="card">
+  <h2>窗口内条目趋势</h2>
+  <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="窗口内每日条目趋势"><rect width="720" height="240" fill="#ffffff"/><line x1="46" y1="186.0" x2="700" y2="186.0" stroke="#dfe4e1"/><text x="38" y="190.0" text-anchor="end" font-size="10" fill="#5b6b70">0</text><line x1="46" y1="147.0" x2="700" y2="147.0" stroke="#dfe4e1"/><text x="38" y="151.0" text-anchor="end" font-size="10" fill="#5b6b70">3</text><line x1="46" y1="108.0" x2="700" y2="108.0" stroke="#dfe4e1"/><text x="38" y="112.0" text-anchor="end" font-size="10" fill="#5b6b70">6</text><line x1="46" y1="69.0" x2="700" y2="69.0" stroke="#dfe4e1"/><text x="38" y="73.0" text-anchor="end" font-size="10" fill="#5b6b70">9</text><line x1="46" y1="30.0" x2="700" y2="30.0" stroke="#dfe4e1"/><text x="38" y="34.0" text-anchor="end" font-size="10" fill="#5b6b70">12</text><rect x="56.5" y="160.0" width="22.7" height="26.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="56.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="67.8" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-10</text><rect x="100.1" y="160.0" width="22.7" height="26.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="100.1" y="173.0" width="22.7" height="13.0" fill="#b8873a" rx="2"/><rect x="143.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="143.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="155.0" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-12</text><rect x="187.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="187.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="230.9" y="173.0" width="22.7" height="13.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="230.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="242.2" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-14</text><rect x="274.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="274.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="318.1" y="147.0" width="22.7" height="39.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="318.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="329.4" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-16</text><rect x="361.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="361.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="405.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="405.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="416.6" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-18</text><rect x="448.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="448.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="492.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="492.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="503.8" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-20</text><rect x="536.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="536.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="579.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="579.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="591.0" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-22</text><rect x="623.3" y="30.0" width="22.7" height="156.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="623.3" y="147.0" width="22.7" height="39.0" fill="#b8873a" rx="2"/><rect x="666.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="666.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="678.2" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-24</text><rect x="46" y="210" width="10" height="10" fill="#b8873a" opacity=".35" rx="2"/><text x="61" y="219" font-size="10.5" fill="#5b6b70">窗口内全部条目</text><rect x="176" y="210" width="10" height="10" fill="#b8873a" rx="2"/><text x="191" y="219" font-size="10.5" fill="#5b6b70">自动入选条目</text></svg>
+  <div class="note">示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用</div>
+</div>
+
+<div class="card">
+  <h2>入选条目类型分布</h2>
+  <svg viewBox="0 0 720 124" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="124" fill="#ffffff"/><text x="158" y="29" text-anchor="end" font-size="12" fill="#13191c">政策文件</text><rect x="168" y="17" width="472.0" height="16" fill="#b8873a" opacity="0.90" rx="3"/><text x="648.0" y="30" font-size="11.5" fill="#5b6b70">2</text><text x="158" y="59" text-anchor="end" font-size="12" fill="#13191c">行业动态</text><rect x="168" y="47" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="60" font-size="11.5" fill="#5b6b70">1</text><text x="158" y="89" text-anchor="end" font-size="12" fill="#13191c">征求意见</text><rect x="168" y="77" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="90" font-size="11.5" fill="#5b6b70">1</text></svg>
+  <h2 style="margin-top:18px">命中业务线分布（内部评分口径，不含公司身份信息）</h2>
+  <svg viewBox="0 0 720 184" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="184" fill="#ffffff"/><text x="158" y="29" text-anchor="end" font-size="12" fill="#13191c">数据要素</text><rect x="168" y="17" width="472.0" height="16" fill="#b8873a" opacity="0.90" rx="3"/><text x="648.0" y="30" font-size="11.5" fill="#5b6b70">4</text><text x="158" y="59" text-anchor="end" font-size="12" fill="#13191c">产业互联网·招采</text><rect x="168" y="47" width="354.0" height="16" fill="#b8873a" opacity="0.81" rx="3"/><text x="530.0" y="60" font-size="11.5" fill="#5b6b70">3</text><text x="158" y="89" text-anchor="end" font-size="12" fill="#13191c">AI应用</text><rect x="168" y="77" width="354.0" height="16" fill="#b8873a" opacity="0.81" rx="3"/><text x="530.0" y="90" font-size="11.5" fill="#5b6b70">3</text><text x="158" y="119" text-anchor="end" font-size="12" fill="#13191c">涉外合规</text><rect x="168" y="107" width="354.0" height="16" fill="#b8873a" opacity="0.81" rx="3"/><text x="530.0" y="120" font-size="11.5" fill="#5b6b70">3</text><text x="158" y="149" text-anchor="end" font-size="12" fill="#13191c">信息化·网安</text><rect x="168" y="137" width="118.0" height="16" fill="#b8873a" opacity="0.64" rx="3"/><text x="294.0" y="150" font-size="11.5" fill="#5b6b70">1</text></svg>
+  <div class="figcap">业务线为相关度评分的内部权重维度，用于排序，不代表已确认的业务事实。</div>
+  <div class="note">示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用</div>
+</div>
+
+<section class="chapter"><h2>数据要素与个人信息保护监管动态<span class="cnt">1 条</span></h2>
+<article class="item" id="item-itm-20261211-3570">
+  <header>
+    <div class="meta">
+      <span class="badge">01</span>
+      <span class="score">56</span>
+      <span class="tag">征求意见</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">全国网络安全标准化技术委员会 · TC260 › 标准动态 · 2026-12-11</span>
+      <span class="chip">数据要素</span><span class="chip">信息化·网安</span>
+    </div>
+    <h3>2026-12-11 关于发布《网络安全标准实践指南——个人信息保护 个人信息识别指南》的通知</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>申请成员单位
+|
+登录
+首页
+新闻动态
+行业观点
+标准征求意见
+出版物
+关于我们
+首页 / 新闻动态 / 通知公告
+关于发布《网络安全标准实践指南——个人信息保护 个人信息识别指南》的通知
+发布时间：
+2026-12-11
+网安秘字〔2026〕139号
+各有关单位:
+为帮助理解和实施个人信息保护政策法规,针对个人信息保护关键内容和难点堵点,秘书处组织编制了《网络安全标准实践指南——个人信息保护个人信息识别指南》。
+本《实践指南》给出了个人信息识别方法,对个人信息识别要素进行了阐释和示例,可为个人信息处理者识别个人信息提供指引。
+附件:《网络安全标准实践指南——个人信息保护个人信息识别指南》
+全国网络安全标准化技术委员会秘书处
+2026年12月10日
+附件：
+《网络安全标准实践指南——个人信息保护 个人信息识别指南》.pdf
+分享到：
+微信分享“扫一扫”
+全国网络安全标准化技术委员会秘书处 版权所有 ©2009-2026
+地址：中国 北京 安定门东大街一号 中国电子技术标准化研究院
+联系电话：010-64102730,64102731 传真：010-64102997 邮编：100007
+京ICP备05013730号-14
+京公网安备11010102004561号
+新闻动态</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.tc260.org.cn/tc260/tzgg/202612/1f38ae6dffab47f5b7b3e432f3ceaaaf.shtml" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section><section class="chapter"><h2>平台经济与市场秩序监管动态<span class="cnt">3 条</span></h2>
+<article class="item" id="item-itm-20261223-2302">
+  <header>
+    <div class="meta">
+      <span class="badge">02</span>
+      <span class="score">73</span>
+      <span class="tag">政策文件</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">国家数据局 · 国家数据局官网 › 政策发布 · 2026-12-23</span>
+      <span class="chip">产业互联网·招采</span><span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>国家发展改革委 国家数据局关于开展数据赋能服务业扩能提质行动的通知</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>国家发展改革委 国家数据局关于
+开展数据赋能服务业扩能提质行动的通知
+发改数据〔2026〕1801号
+各省、自治区、直辖市及计划单列市、新疆生产建设兵团发展改革委、数据管理部门：
+为贯彻落实《国务院关于推进服务业扩能提质的意见》有关部署，国家发展改革委、国家数据局决定组织开展数据赋能服务业扩能提质行动，全面激活服务业领域数据要素潜能，加强服务业数据安全保障，以分层分类推动生产性服务业和生活性服务业数智化升级为重点，以深化服务业数智化开放合作为纽带，加快构建适应服务业高质量发展的数据服务体系，着力推动服务业数智化提质增效、业态创新，为加快建设现代化产业体系提供坚实支撑。现就有关事项通知如下。
+一、数据赋能生产性服务业转型升级行动
+（一）强化科技服务数智化能力。鼓励国家实验室、企业、科研院所等主体组建创新联合体，开展关键数智技术攻关和服务创新。布局建设一批数据领域概念验证和中试平台，健全产学研用深度融合的科技创新成果转化机制。完善知识产权数据服务体系，实时追踪专利动态，强化合规交易与侵权行为监测。培育数字化认证机构，提供远程检验检测、在线质量认证等服务，探索认证全过程数字化管理和数据可追溯。
+（二）提升现代物流智慧化水平。落实国家物流公共数据共享开放清单，依托国家物流枢纽、综合货运枢纽等建设，推动区域性物流数据整合共享。依托国家数字经济创新发展试验区、国家人工智能应用中试基地等，加快智慧物流系统化集成创新，打造多式联运数字化服务体系。推动智慧港口、无人码头建设，加快智能立体仓库、智能装卸设备、无人配送车等推广应用。鼓励企业面向物流追踪、共同配送等场景，开发多样化物流数据产品和服务。
+（三）加快数据和信息服务创新发展。加力支持软件、研发、数据等无形资产投资，加强数字经济创新型企业培育。发展“数据即服务”等新业态，探索数据要素价值释放新路径。面向服务业垂直领域高价值场景，整合知识图谱和数据资源，发展专业化智能软件服务。健全数智化转型服务体系，分类分级壮大工业互联网平台体系。深入实施数据赋能工程，培育一批数字化转型服务商。因地制宜建设数据产业集聚区，支持打造数据产业公共服务载体，提供数据托管、资源共享、创新孵化等服务。
+（四）推动供应链金融数智化转型。鼓励金融机构构建科技型企业数字信用画像，打造特色科技型企业预授信模型，加大初创期、成长期企业融资支持。积极稳妥发展数字普惠金融，构建数据信用体系，支持金融机构探索运用交易数据创新“脱核链贷”业务模式。支持金融机构构建适配服务业轻资产特征的风控模型，开展智能化风控和监测。推动金融、税务、工商、社保等跨领域数据融合建模，优化信贷业务管理和保险产品设计及承保理赔服务。
+（五）促进节能环保服务数字化绿色化协同。加快完善国家温室气体排放因子、产品碳足迹因子数据库，探索利用数智工具开展碳排放和碳足迹核算、供应链碳管理。统筹算力设施绿电需求和新能源消纳需要，攻关柔性负荷调度、绿电直连等技术和标准，完善绿证绿电交易机制。推动绿色循环回收数字化，鼓励提供智能回收箱、预约上门回收等服务，规范发展二手商品交易平台。支持绿色智能商品消费，倡导共享出行、云端办公等数字化低碳生活方式。
+（六）加大数字化商务服务供给。支持商务咨询、资产评估、会计审计等专业服务机构开发符合商务服务业特点的数据产品和服务，开展数智化改造。支持展会服务数字化转型，助力打造国际知名数智化品牌展会。培育数智广告新业态，加快发展适应数字消费场景的广告投放与传播互动新模式。推动跨部门就业服务平台互联互通，加强人力资源市场供求数据归集分析，拓展基于数据匹配的人力资源智慧评测等服务模式，培育壮大平台经济新就业形态。
+二、数据赋能生活性服务业提质惠民行动
+（七）丰富居民数字消费体验。推进城市全域数字化转型，构建数智便民服务圈。依托全国家政服务信用信息平台，加快归集培训证书等信息，支持家政服务企业利用数智技术提高供需匹配效率。推广智能家居、智能穿戴等新产品，发展提效型、陪伴型智能消费服务，探索培育人机协同服务新形态。支持依法合规融合利用用户消费行为、偏好等数据，发展定制式、预约式服务。引导即时零售、直播电商等规范健康发展。
+（八）优化智慧养老托育服务体系。鼓励具备条件的地方探索建设智慧养老院，配置健康监测、康复护理、生活辅助、安全报警等智能化设备。充分利用现有平台推进医疗、养老服务信息互联互通和数据共享，支持医疗卫生机构、养老机构发展医养结合服务。鼓励医疗机构建立孕产期健康服务数字手册，打造生育全程服务数据链。
+（九）推进医疗健康数智化建设。发挥国家数据要素综合试验区、国家人工智能应用中试基地等作用，推动数智技术赋能医疗、医保、医药“三医”协同普惠服务，加快医学影像、诊疗记录、居民连续用药信息等数据安全合规融合应用，提高医疗机构检查检验结果互认便利化水平。打造智能辅助诊疗系统，推广智能健康助手应用，创新居家诊疗、个性化药械研制等服务模式。推进居民电子健康档案向个人开放应用，进一步完善覆盖全人群、全生命周期的健康服务体系。发展智能疏导、虚拟陪伴等心理健康服务。
+（十）深化文旅体服务数智化融合发展。支持文化创意、旅游、展览等领域经营主体加强数据开发利用，打造一批特色数智文旅品牌，创新“AI伴游”等模式。支持文旅、公安、交通、气象等数据融合，提供“免证”购票服务，提升涉旅风险智能监测预警、游客错峰分流引导能力。加大全民健身数智化服务供给，构建公共体育场馆智慧化运营体系，打造一批智慧体育赛事。
+三、数据赋能服务业开放合作促进行动
+（十一）有序扩大服务业数字领域开放。以服务业为重点扩大市场准入和开放领域，推动有条件的自由贸易试验区及海南自由贸易港围绕数字经济等领域开展更多首创首试。推进服务业扩大开放综合试点示范，拓展“丝路电商”合作空间。支持外商加大数字领域投资，加强数字金融、在线教育、远程医疗等领域对外推广，打造数智服务国际品牌。提升境外人员入境数字化服务便利性，完善数字化支付、旅游服务。
+（十二）推动数字贸易创新发展。加强数据跨境流动服务基础设施建设，建立健全高效便利安全的数据跨境流动机制。支持有条件的国家服务贸易创新发展示范区、国家数字贸易示范区在数据出境负面清单制定发布、数据分级分类监管等方面先行先试。稳步推进数据领域国际合作试点地区探索“来数加工”等模式，拓展数字服务出口市场。推动建设数字出海服务基地，支持有条件的数字企业抱团出海。
+（十三）加强服务业数智领域国际合作。支持世界数据组织、世界人工智能合作组织等国际平台发挥作用，积极参与制定数据治理、人工智能治理、数字贸易等领域国际标准与规则。构建全球数字合作伙伴关系网络，依托中国—上海合作组织数字经济合作平台等多双边合作机制平台，深化电子商务、数字支付、智慧城市等领域国际合作。依托数字贸易行业标准化技术委员会，制订发布数字贸易相关标准，推动数字证书、电子签名等国际互认。
+四、数据赋能服务业夯基行动
+（十四）扩大服务业数据资源供给。构建全国一体化公共数据资源登记体系，有序推进服务业领域公共数据资源开放、授权运营，完善服务业领域公共数据资源授权运营价格形成机制。梳理行业数据资源底数，规范数据采集流程，加强服务业重点领域高质量数据集建设。鼓励引导行业龙头企业、互联网平台企业等有序推进数据开放，提供普惠性数据产品和服务。依托数据标注先行先试城市，加快培育壮大数据标注产业。
+（十五）加快服务业数据高效流通。推进数据基础设施建设和运营，加强全国一体化算力监测调度。支持建设服务业领域可信数据空间，创新数据使用、收益分配、协同治理等机制。依托国家数据产权登记服务系统，鼓励服务业企业开展数据产权登记和数据流通交易，推广应用数据流通交易合同示范文本。培育为优质数据付费的市场共识，支持数据流通服务机构探索“数据换数据、换订单、换服务、换模型、换场景”等模式。
+（十六）深化服务业场景数据开发利用。构建服务业重点领域多源数据融合任务清单、场景机会开放清单，持续推进公共数据“跑起来”示范场景建设，打造一批服务业重点领域数智化应用场景。推动服务业和制造业数据深度融合，创新发展服务型制造。积极探索价值共创、利益共享、风险共担的合同数据管理新模式，培育合同数智服务新业态。建立健全数据产品和服务标准，推进数据服务能力成熟度贯标。
+各地区发展改革部门、数据管理部门要会同相关部门，加强统筹协调，协同推进服务业数智化发展，及时发现和解决任务举措落实过程中的难点堵点问题，适时开展成效评估。充分挖掘并总结提炼数据要素赋能服务业扩能提质方面的好经验好做法，遴选一批标杆性典型案例，加强宣传引导，广泛凝聚社会共识，营造共建共享的良好氛围。
+国家发展改革委
+国 家 数 据 局
+2026年12月9日
+附件：</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.nda.gov.cn/sjj/zwgk/zcfb/1223/20261223113228045794802_pc.html" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article>
+<article class="item" id="item-itm-20261223-0969">
+  <header>
+    <div class="meta">
+      <span class="badge">03</span>
+      <span class="score">65</span>
+      <span class="tag">政策文件</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">国家发展改革委 · 发展改革委 › 通知 · 2026-12-23</span>
+      <span class="chip">产业互联网·招采</span><span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>关于开展数据赋能服务业扩能提质行动的通知(发改数据〔2026〕1801号)</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>国家发展改革委 国家数据局关于
+开展数据赋能服务业扩能提质行动的通知
+发改数据〔2026〕1801号
+各省、自治区、直辖市及计划单列市、新疆生产建设兵团发展改革委、数据管理部门：  为贯彻落实《国务院关于推进服务业扩能提质的意见》有关部署，国家发展改革委、国家数据局决定组织开展数据赋能服务业扩能提质行动，全面激活服务业领域数据要素潜能，加强服务业数据安全保障，以分层分类推动生产性服务业和生活性服务业数智化升级为重点，以深化服务业数智化开放合作为纽带，加快构建适应服务业高质量发展的数据服务体系，着力推动服务业数智化提质增效、业态创新，为加快建设现代化产业体系提供坚实支撑。现就有关事项通知如下。  一、数据赋能生产性服务业转型升级行动  （一）强化科技服务数智化能力。鼓励国家实验室、企业、科研院所等主体组建创新联合体，开展关键数智技术攻关和服务创新。布局建设一批数据领域概念验证和中试平台，健全产学研用深度融合的科技创新成果转化机制。完善知识产权数据服务体系，实时追踪专利动态，强化合规交易与侵权行为监测。培育数字化认证机构，提供远程检验检测、在线质量认证等服务，探索认证全过程数字化管理和数据可追溯。  （二）提升现代物流智慧化水平。落实国家物流公共数据共享开放清单，依托国家物流枢纽、综合货运枢纽等建设，推动区域性物流数据整合共享。依托国家数字经济创新发展试验区、国家人工智能应用中试基地等，加快智慧物流系统化集成创新，打造多式联运数字化服务体系。推动智慧港口、无人码头建设，加快智能立体仓库、智能装卸设备、无人配送车等推广应用。鼓励企业面向物流追踪、共同配送等场景，开发多样化物流数据产品和服务。  （三）加快数据和信息服务创新发展。加力支持软件、研发、数据等无形资产投资，加强数字经济创新型企业培育。发展“数据即服务”等新业态，探索数据要素价值释放新路径。面向服务业垂直领域高价值场景，整合知识图谱和数据资源，发展专业化智能软件服务。健全数智化转型服务体系，分类分级壮大工业互联网平台体系。深入实施数据赋能工程，培育一批数字化转型服务商。因地制宜建设数据产业集聚区，支持打造数据产业公共服务载体，提供数据托管、资源共享、创新孵化等服务。  （四）推动供应链金融数智化转型。鼓励金融机构构建科技型企业数字信用画像，打造特色科技型企业预授信模型，加大初创期、成长期企业融资支持。积极稳妥发展数字普惠金融，构建数据信用体系，支持金融机构探索运用交易数据创新“脱核链贷”业务模式。支持金融机构构建适配服务业轻资产特征的风控模型，开展智能化风控和监测。推动金融、税务、工商、社保等跨领域数据融合建模，优化信贷业务管理和保险产品设计及承保理赔服务。  （五）促进节能环保服务数字化绿色化协同。加快完善国家温室气体排放因子、产品碳足迹因子数据库，探索利用数智工具开展碳排放和碳足迹核算、供应链碳管理。统筹算力设施绿电需求和新能源消纳需要，攻关柔性负荷调度、绿电直连等技术和标准，完善绿证绿电交易机制。推动绿色循环回收数字化，鼓励提供智能回收箱、预约上门回收等服务，规范发展二手商品交易平台。支持绿色智能商品消费，倡导共享出行、云端办公等数字化低碳生活方式。  （六）加大数字化商务服务供给。支持商务咨询、资产评估、会计审计等专业服务机构开发符合商务服务业特点的数据产品和服务，开展数智化改造。支持展会服务数字化转型，助力打造国际知名数智化品牌展会。培育数智广告新业态，加快发展适应数字消费场景的广告投放与传播互动新模式。推动跨部门就业服务平台互联互通，加强人力资源市场供求数据归集分析，拓展基于数据匹配的人力资源智慧评测等服务模式，培育壮大平台经济新就业形态。  二、数据赋能生活性服务业提质惠民行动  （七）丰富居民数字消费体验。推进城市全域数字化转型，构建数智便民服务圈。依托全国家政服务信用信息平台，加快归集培训证书等信息，支持家政服务企业利用数智技术提高供需匹配效率。推广智能家居、智能穿戴等新产品，发展提效型、陪伴型智能消费服务，探索培育人机协同服务新形态。支持依法合规融合利用用户消费行为、偏好等数据，发展定制式、预约式服务。引导即时零售、直播电商等规范健康发展。  （八）优化智慧养老托育服务体系。鼓励具备条件的地方探索建设智慧养老院，配置健康监测、康复护理、生活辅助、安全报警等智能化设备。充分利用现有平台推进医疗、养老服务信息互联互通和数据共享，支持医疗卫生机构、养老机构发展医养结合服务。鼓励医疗机构建立孕产期健康服务数字手册，打造生育全程服务数据链。  （九）推进医疗健康数智化建设。发挥国家数据要素综合试验区、国家人工智能应用中试基地等作用，推动数智技术赋能医疗、医保、医药“三医”协同普惠服务，加快医学影像、诊疗记录、居民连续用药信息等数据安全合规融合应用，提高医疗机构检查检验结果互认便利化水平。打造智能辅助诊疗系统，推广智能健康助手应用，创新居家诊疗、个性化药械研制等服务模式。推进居民电子健康档案向个人开放应用，进一步完善覆盖全人群、全生命周期的健康服务体系。发展智能疏导、虚拟陪伴等心理健康服务。  （十）深化文旅体服务数智化融合发展。支持文化创意、旅游、展览等领域经营主体加强数据开发利用，打造一批特色数智文旅品牌，创新“AI伴游”等模式。支持文旅、公安、交通、气象等数据融合，提供“免证”购票服务，提升涉旅风险智能监测预警、游客错峰分流引导能力。加大全民健身数智化服务供给，构建公共体育场馆智慧化运营体系，打造一批智慧体育赛事。  三、数据赋能服务业开放合作促进行动  （十一）有序扩大服务业数字领域开放。以服务业为重点扩大市场准入和开放领域，推动有条件的自由贸易试验区及海南自由贸易港围绕数字经济等领域开展更多首创首试。推进服务业扩大开放综合试点示范，拓展“丝路电商”合作空间。支持外商加大数字领域投资，加强数字金融、在线教育、远程医疗等领域对外推广，打造数智服务国际品牌。提升境外人员入境数字化服务便利性，完善数字化支付、旅游服务。  （十二）推动数字贸易创新发展。加强数据跨境流动服务基础设施建设，建立健全高效便利安全的数据跨境流动机制。支持有条件的国家服务贸易创新发展示范区、国家数字贸易示范区在数据出境负面清单制定发布、数据分级分类监管等方面先行先试。稳步推进数据领域国际合作试点地区探索“来数加工”等模式，拓展数字服务出口市场。推动建设数字出海服务基地，支持有条件的数字企业抱团出海。  （十三）加强服务业数智领域国际合作。支持世界数据组织、世界人工智能合作组织等国际平台发挥作用，积极参与制定数据治理、人工智能治理、数字贸易等领域国际标准与规则。构建全球数字合作伙伴关系网络，依托中国—上海合作组织数字经济合作平台等多双边合作机制平台，深化电子商务、数字支付、智慧城市等领域国际合作。依托数字贸易行业标准化技术委员会，制订发布数字贸易相关标准，推动数字证书、电子签名等国际互认。  四、数据赋能服务业夯基行动  （十四）扩大服务业数据资源供给。构建全国一体化公共数据资源登记体系，有序推进服务业领域公共数据资源开放、授权运营，完善服务业领域公共数据资源授权运营价格形成机制。梳理行业数据资源底数，规范数据采集流程，加强服务业重点领域高质量数据集建设。鼓励引导行业龙头企业、互联网平台企业等有序推进数据开放，提供普惠性数据产品和服务。依托数据标注先行先试城市，加快培育壮大数据标注产业。  （十五）加快服务业数据高效流通。推进数据基础设施建设和运营，加强全国一体化算力监测调度。支持建设服务业领域可信数据空间，创新数据使用、收益分配、协同治理等机制。依托国家数据产权登记服务系统，鼓励服务业企业开展数据产权登记和数据流通交易，推广应用数据流通交易合同示范文本。培育为优质数据付费的市场共识，支持数据流通服务机构探索“数据换数据、换订单、换服务、换模型、换场景”等模式。  （十六）深化服务业场景数据开发利用。构建服务业重点领域多源数据融合任务清单、场景机会开放清单，持续推进公共数据“跑起来”示范场景建设，打造一批服务业重点领域数智化应用场景。推动服务业和制造业数据深度融合，创新发展服务型制造。积极探索价值共创、利益共享、风险共担的合同数据管理新模式，培育合同数智服务新业态。建立健全数据产品和服务标准，推进数据服务能力成熟度贯标。  各地区发展改革部门、数据管理部门要会同相关部门，加强统筹协调，协同推进服务业数智化发展，及时发现和解决任务举措落实过程中的难点堵点问题，适时开展成效评估。充分挖掘并总结提炼数据要素赋能服务业扩能提质方面的好经验好做法，遴选一批标杆性典型案例，加强宣传引导，广泛凝聚社会共识，营造共建共享的良好氛围。
+国家发展改革委
+国 家 数 据 局
+2026年12月9日</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261223_1410783.html" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验；发布日期为按采集日推断（列表页未标注），待核验</span>
+  </footer>
+</article>
+<article class="item" id="item-itm-20261223-1945">
+  <header>
+    <div class="meta">
+      <span class="badge">04</span>
+      <span class="score">57</span>
+      <span class="tag">行业动态</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">澎湃新闻 · 澎湃 › 财经 · 2026-12-23</span>
+      <span class="chip">产业互联网·招采</span><span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>两部门：因地制宜建设数据产业集聚区，支持打造数据产业公共服务载体</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>人民财讯12月23日消息，国家发展改革委、国家数据局发布关于开展数据赋能服务业扩能提质行动的通知，其中指出，加快数据和信息服务创新发展。加力支持软件、研发、数据等无形资产投资，加强数字经济创新型企业培育。发展“数据即服务”等新业态，探索数据要素价值释放新路径。面向服务业垂直领域高价值场景，整合知识图谱和数据资源，发展专业化智能软件服务。健全数智化转型服务体系，分类分级壮大工业互联网平台体系。深入实施数据赋能工程，培育一批数字化转型服务商。因地制宜建设数据产业集聚区，支持打造数据产业公共服务载体，提供数据托管、资源共享、创新孵化等服务。
+国家发展改革委 国家数据局关于开展数据赋能服务业扩能提质行动的通知
+发改数据〔2026〕1801号
+各省、自治区、直辖市及计划单列市、新疆生产建设兵团发展改革委、数据管理部门：
+为贯彻落实《国务院关于推进服务业扩能提质的意见》有关部署，国家发展改革委、国家数据局决定组织开展数据赋能服务业扩能提质行动，全面激活服务业领域数据要素潜能，加强服务业数据安全保障，以分层分类推动生产性服务业和生活性服务业数智化升级为重点，以深化服务业数智化开放合作为纽带，加快构建适应服务业高质量发展的数据服务体系，着力推动服务业数智化提质增效、业态创新，为加快建设现代化产业体系提供坚实支撑。现就有关事项通知如下。
+一、数据赋能生产性服务业转型升级行动
+（一）强化科技服务数智化能力。鼓励国家实验室、企业、科研院所等主体组建创新联合体，开展关键数智技术攻关和服务创新。布局建设一批数据领域概念验证和中试平台，健全产学研用深度融合的科技创新成果转化机制。完善知识产权数据服务体系，实时追踪专利动态，强化合规交易与侵权行为监测。培育数字化认证机构，提供远程检验检测、在线质量认证等服务，探索认证全过程数字化管理和数据可追溯。
+（二）提升现代物流智慧化水平。落实国家物流公共数据共享开放清单，依托国家物流枢纽、综合货运枢纽等建设，推动区域性物流数据整合共享。依托国家数字经济创新发展试验区、国家人工智能应用中试基地等，加快智慧物流系统化集成创新，打造多式联运数字化服务体系。推动智慧港口、无人码头建设，加快智能立体仓库、智能装卸设备、无人配送车等推广应用。鼓励企业面向物流追踪、共同配送等场景，开发多样化物流数据产品和服务。
+（三）加快数据和信息服务创新发展。加力支持软件、研发、数据等无形资产投资，加强数字经济创新型企业培育。发展“数据即服务”等新业态，探索数据要素价值释放新路径。面向服务业垂直领域高价值场景，整合知识图谱和数据资源，发展专业化智能软件服务。健全数智化转型服务体系，分类分级壮大工业互联网平台体系。深入实施数据赋能工程，培育一批数字化转型服务商。因地制宜建设数据产业集聚区，支持打造数据产业公共服务载体，提供数据托管、资源共享、创新孵化等服务。
+（四）推动供应链金融数智化转型。鼓励金融机构构建科技型企业数字信用画像，打造特色科技型企业预授信模型，加大初创期、成长期企业融资支持。积极稳妥发展数字普惠金融，构建数据信用体系，支持金融机构探索运用交易数据创新“脱核链贷”业务模式。支持金融机构构建适配服务业轻资产特征的风控模型，开展智能化风控和监测。推动金融、税务、工商、社保等跨领域数据融合建模，优化信贷业务管理和保险产品设计及承保理赔服务。
+（五）促进节能环保服务数字化绿色化协同。加快完善国家温室气体排放因子、产品碳足迹因子数据库，探索利用数智工具开展碳排放和碳足迹核算、供应链碳管理。统筹算力设施绿电需求和新能源消纳需要，攻关柔性负荷调度、绿电直连等技术和标准，完善绿证绿电交易机制。推动绿色循环回收数字化，鼓励提供智能回收箱、预约上门回收等服务，规范发展二手商品交易平台。支持绿色智能商品消费，倡导共享出行、云端办公等数字化低碳生活方式。
+（六）加大数字化商务服务供给。支持商务咨询、资产评估、会计审计等专业服务机构开发符合商务服务业特点的数据产品和服务，开展数智化改造。支持展会服务数字化转型，助力打造国际知名数智化品牌展会。培育数智广告新业态，加快发展适应数字消费场景的广告投放与传播互动新模式。推动跨部门就业服务平台互联互通，加强人力资源市场供求数据归集分析，拓展基于数据匹配的人力资源智慧评测等服务模式，培育壮大平台经济新就业形态。
+二、数据赋能生活性服务业提质惠民行动
+（七）丰富居民数字消费体验。推进城市全域数字化转型，构建数智便民服务圈。依托全国家政服务信用信息平台，加快归集培训证书等信息，支持家政服务企业利用数智技术提高供需匹配效率。推广智能家居、智能穿戴等新产品，发展提效型、陪伴型智能消费服务，探索培育人机协同服务新形态。支持依法合规融合利用用户消费行为、偏好等数据，发展定制式、预约式服务。引导即时零售、直播电商等规范健康发展。
+（八）优化智慧养老托育服务体系。鼓励具备条件的地方探索建设智慧养老院，配置健康监测、康复护理、生活辅助、安全报警等智能化设备。充分利用现有平台推进医疗、养老服务信息互联互通和数据共享，支持医疗卫生机构、养老机构发展医养结合服务。鼓励医疗机构建立孕产期健康服务数字手册，打造生育全程服务数据链。
+（九）推进医疗健康数智化建设。发挥国家数据要素综合试验区、国家人工智能应用中试基地等作用，推动数智技术赋能医疗、医保、医药“三医”协同普惠服务，加快医学影像、诊疗记录、居民连续用药信息等数据安全合规融合应用，提高医疗机构检查检验结果互认便利化水平。打造智能辅助诊疗系统，推广智能健康助手应用，创新居家诊疗、个性化药械研制等服务模式。推进居民电子健康档案向个人开放应用，进一步完善覆盖全人群、全生命周期的健康服务体系。发展智能疏导、虚拟陪伴等心理健康服务。
+（十）深化文旅体服务数智化融合发展。支持文化创意、旅游、展览等领域经营主体加强数据开发利用，打造一批特色数智文旅品牌，创新“AI伴游”等模式。支持文旅、公安、交通、气象等数据融合，提供“免证”购票服务，提升涉旅风险智能监测预警、游客错峰分流引导能力。加大全民健身数智化服务供给，构建公共体育场馆智慧化运营体系，打造一批智慧体育赛事。
+三、数据赋能服务业开放合作促进行动
+（十一）有序扩大服务业数字领域开放。以服务业为重点扩大市场准入和开放领域，推动有条件的自由贸易试验区及海南自由贸易港围绕数字经济等领域开展更多首创首试。推进服务业扩大开放综合试点示范，拓展“丝路电商”合作空间。支持外商加大数字领域投资，加强数字金融、在线教育、远程医疗等领域对外推广，打造数智服务国际品牌。提升境外人员入境数字化服务便利性，完善数字化支付、旅游服务。
+（十二）推动数字贸易创新发展。加强数据跨境流动服务基础设施建设，建立健全高效便利安全的数据跨境流动机制。支持有条件的国家服务贸易创新发展示范区、国家数字贸易示范区在数据出境负面清单制定发布、数据分级分类监管等方面先行先试。稳步推进数据领域国际合作试点地区探索“来数加工”等模式，拓展数字服务出口市场。推动建设数字出海服务基地，支持有条件的数字企业抱团出海。
+（十三）加强服务业数智领域国际合作。支持世界数据组织、世界人工智能合作组织等国际平台发挥作用，积极参与制定数据治理、人工智能治理、数字贸易等领域国际标准与规则。构建全球数字合作伙伴关系网络，依托中国—上海合作组织数字经济合作平台等多双边合作机制平台，深化电子商务、数字支付、智慧城市等领域国际合作。依托数字贸易行业标准化技术委员会，制订发布数字贸易相关标准，推动数字证书、电子签名等国际互认。
+四、数据赋能服务业夯基行动
+（十四）扩大服务业数据资源供给。构建全国一体化公共数据资源登记体系，有序推进服务业领域公共数据资源开放、授权运营，完善服务业领域公共数据资源授权运营价格形成机制。梳理行业数据资源底数，规范数据采集流程，加强服务业重点领域高质量数据集建设。鼓励引导行业龙头企业、互联网平台企业等有序推进数据开放，提供普惠性数据产品和服务。依托数据标注先行先试城市，加快培育壮大数据标注产业。
+（十五）加快服务业数据高效流通。推进数据基础设施建设和运营，加强全国一体化算力监测调度。支持建设服务业领域可信数据空间，创新数据使用、收益分配、协同治理等机制。依托国家数据产权登记服务系统，鼓励服务业企业开展数据产权登记和数据流通交易，推广应用数据流通交易合同示范文本。培育为优质数据付费的市场共识，支持数据流通服务机构探索“数据换数据、换订单、换服务、换模型、换场景”等模式。
+（十六）深化服务业场景数据开发利用。构建服务业重点领域多源数据融合任务清单、场景机会开放清单，持续推进公共数据“跑起来”示范场景建设，打造一批服务业重点领域数智化应用场景。推动服务业和制造业数据深度融合，创新发展服务型制造。积极探索价值共创、利益共享、风险共担的合同数据管理新模式，培育合同数智服务新业态。建立健全数据产品和服务标准，推进数据服务能力成熟度贯标。
+各地区发展改革部门、数据管理部门要会同相关部门，加强统筹协调，协同推进服务业数智化发展，及时发现和解决任务举措落实过程中的难点堵点问题，适时开展成效评估。充分挖掘并总结提炼数据要素赋能服务业扩能提质方面的好经验好做法，遴选一批标杆性典型案例，加强宣传引导，广泛凝聚社会共识，营造共建共享的良好氛围。
+国家发展改革委
+国家数据局
+2026年12月9日</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.thepaper.cn/newsDetail_forward_34766217" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section>
+
+<div class="card">
+  <h2>下一步工作建议</h2>
+  <ol class="excl"><li class='muted'>无可自动汇总的建议。</li></ol>
+  <div class="figcap">以上为按入选条目自动汇总的跟踪提示，落实情况需人工确认，本报告不主张任何事项已完成。</div>
+</div>
+
+<div class="card">
+  <h2>附录：本期信息索引（含未入选条目）</h2>
+  <table><thead><tr><th>#</th><th>标题</th><th>日期</th><th>类型</th><th>发布主体</th>
+  <th>相关度</th><th>核验状态</th><th>结果</th></tr></thead><tbody><tr class="in"><td>1</td><td class="t">国家发展改革委 国家数据局关于开展数据赋能服务业扩能提质行动的通知</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>73</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>2</td><td class="t">关于开展数据赋能服务业扩能提质行动的通知(发改数据〔2026〕1801号)</td><td>2026-12-23</td><td>政策文件</td><td>国家发展改革委</td><td>65</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>3</td><td class="t">两部门：因地制宜建设数据产业集聚区，支持打造数据产业公共服务载体</td><td>2026-12-23</td><td>行业动态</td><td>澎湃新闻</td><td>57</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>4</td><td class="t">2026-12-11 关于发布《网络安全标准实践指南——个人信息保护 个人信息识别指南》的通知</td><td>2026-12-11</td><td>征求意见</td><td>全国网络安全标准化技术委员会</td><td>56</td><td>待核验</td><td>入选</td></tr><tr class="out"><td>5</td><td class="t">专家解读 | 做优做强数据流通服务平台企业 更好释放数据赋能产业发展新动能</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>59</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>6</td><td class="t">专家解读 | 分类协同 提升能力 监管规范 培育数据流通服务机构的三大支柱</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>59</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>7</td><td class="t">专家解读 | 支持数据交易所（中心） 加大探索力度</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>59</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>8</td><td class="t">专家解读 | 强化数据交易所（中心）综合服务功能 推动数据要素价值释放</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>54</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>9</td><td class="t">专家解读 | 培育专业服务主体 激活数据要素价值</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>54</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>10</td><td class="t">专家解读 | 明确新定位 释放新动能 开创数据商发展新篇章</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>54</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>11</td><td class="t">专家解读 | 明定位 强功能 加快繁荣数据市场生态</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>54</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>12</td><td class="t">百度回应文心智能体平台月底停服：已整合至“百度一镜”，未来不再局限于单一智能体形态</td><td>2026-12-16</td><td>行业动态</td><td>澎湃新闻</td><td>49</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>13</td><td class="t">外汇局优化跨境投融资便利化政策：便利资本项目收入直接结汇支付</td><td>2026-12-14</td><td>行业动态</td><td>澎湃新闻</td><td>49</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>14</td><td class="t">数据不出境，智能卖全球：临港推出“境内计算、境外交付”的AI出海新模式</td><td>2026-12-10</td><td>行业动态</td><td>澎湃新闻</td><td>49</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>15</td><td class="t">国家统计局关于2026年粮食产量数据的公告</td><td>2026-12-11</td><td>政策文件</td><td>国家统计局</td><td>46</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>16</td><td class="t">2026-12-10 网络安全国家标准基础知识培训活动在北京顺利举办</td><td>2026-12-10</td><td>征求意见</td><td>全国网络安全标准化技术委员会</td><td>46</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>17</td><td class="t">专家解读 | 加快培育数据流通服务机构 夯实全国一体化数据市场基础</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>44</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>18</td><td class="t">11月经济数据出炉，如何看待当前经济运行态势</td><td>2026-12-16</td><td>政策文件</td><td>中国政府网</td><td>44</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>19</td><td class="t">一图读懂 | 关于开展数据赋能服务业扩能提质行动的通知</td><td>2026-12-23</td><td>政策文件</td><td>国家数据局</td><td>42</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>20</td><td class="t">临港滴水湖畔论道资管AI：大模型、智能体如何从“可用”迈向“可信”</td><td>2026-12-16</td><td>行业动态</td><td>澎湃新闻</td><td>38</td><td>待核验</td><td>未入选</td></tr></tbody></table>
+  <h3>排除清单（16 条，如实列示）</h3><ul class="excl"><li><b>专家解读 | 做优做强数据流通服务平台企业 更好释放数据赋能产业发展新动能</b>（59 分）— 衍生解读稿（答记者问/图解），不入报</li><li><b>专家解读 | 分类协同 提升能力 监管规范 培育数据流通服务机构的三大支柱</b>（59 分）— 衍生解读稿（答记者问/图解），不入报</li><li><b>专家解读 | 支持数据交易所（中心） 加大探索力度</b>（59 分）— 衍生解读稿（答记者问/图解），不入报</li><li><b>专家解读 | 强化数据交易所（中心）综合服务功能 推动数据要素价值释放</b>（54 分）— 衍生解读稿（答记者问/图解），不入报；相关度 54 低于阈值 55</li><li><b>专家解读 | 培育专业服务主体 激活数据要素价值</b>（54 分）— 衍生解读稿（答记者问/图解），不入报；相关度 54 低于阈值 55</li><li><b>专家解读 | 明确新定位 释放新动能 开创数据商发展新篇章</b>（54 分）— 衍生解读稿（答记者问/图解），不入报；相关度 54 低于阈值 55</li><li><b>专家解读 | 明定位 强功能 加快繁荣数据市场生态</b>（54 分）— 衍生解读稿（答记者问/图解），不入报；相关度 54 低于阈值 55</li><li><b>百度回应文心智能体平台月底停服：已整合至“百度一镜”，未来不再局限于单一智能体形态</b>（49 分）— 相关度 49 低于阈值 55</li><li><b>外汇局优化跨境投融资便利化政策：便利资本项目收入直接结汇支付</b>（49 分）— 相关度 49 低于阈值 55</li><li><b>数据不出境，智能卖全球：临港推出“境内计算、境外交付”的AI出海新模式</b>（49 分）— 相关度 49 低于阈值 55</li><li><b>国家统计局关于2026年粮食产量数据的公告</b>（46 分）— 相关度 46 低于阈值 55</li><li><b>2026-12-10 网络安全国家标准基础知识培训活动在北京顺利举办</b>（46 分）— 相关度 46 低于阈值 55</li><li><b>专家解读 | 加快培育数据流通服务机构 夯实全国一体化数据市场基础</b>（44 分）— 衍生解读稿（答记者问/图解），不入报；相关度 44 低于阈值 55</li><li><b>11月经济数据出炉，如何看待当前经济运行态势</b>（44 分）— 相关度 44 低于阈值 55</li><li><b>一图读懂 | 关于开展数据赋能服务业扩能提质行动的通知</b>（42 分）— 衍生解读稿（答记者问/图解），不入报；相关度 42 低于阈值 55</li><li><b>临港滴水湖畔论道资管AI：大模型、智能体如何从“可用”迈向“可信”</b>（38 分）— 相关度 38 低于阈值 55</li></ul>
+</div>
+
+<div class="notebox">
+  <h3>编制说明与真实性声明</h3>
+  <p>1. 选取方式：2026年12月10日至2026年12月24日（回溯 15 天）窗口内共
+     20 条，按相关度 ≥55 自动选取
+     4 条，未设逐条勾选或"确认入报告"。</p>
+  <p>2. 排除情况：共排除 16 条，其中未核验/演示
+     0 条、低于阈值 13 条；
+     正式模式下未核验条目一律不入报。</p>
+  <p>3. 日期口径：日期口径：本期入选条目的发布日期依据为列表页明确标注 3 条、按上下文推断 1 条、来源未知（旧条目默认） 0 条、人工录入或订正 0 条；发布日期依据仅说明该日期的记录来源与可信度，不等于条目已完成核验，核验状态以逐条标注为准。</p>
+  <p>4. 数据口径：示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用；图表由本报告数据实时生成，未引用任何外部官方统计。</p>
+  <p>5. 免责：本报告由合规洞察工具自动生成，其中的解读与建议为工具生成的分析参考，不构成法律意见；规范依据以官方发布文本为准，未能核验的依据未在本报告中声称已核对。</p>
+  
+  <p class="muted">生成时间 2026-12-24 07:22 · 文本版（Word）与本可视化版由同一份报告模型渲染，内容同源。</p>
+</div>
+
+</div></body></html>

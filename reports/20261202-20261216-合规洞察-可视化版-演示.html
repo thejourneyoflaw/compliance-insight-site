@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合监管动态 · 合规洞察报告（可视化版）</title>
+<style>
+:root{--bg:#faf9f6;--ink:#13191c;--sub:#5b6b70;--faint:#8a969a;--line:#dfe4e1;--gold:#b8873a;
+--gold-soft:#f5eedd;--coral:#d86a52;--coral-deep:#b3402a;--card:#ffffff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-size:14px;line-height:1.75}
+a{color:var(--gold);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px 80px}
+.cover{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);
+border-radius:0 0 14px 14px;padding:44px 40px 34px;text-align:center;margin-bottom:18px}
+.cover .kicker{font-size:12px;letter-spacing:6px;color:var(--gold);font-weight:700}
+.cover h1{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:30px;line-height:1.45;margin:14px 0 4px;letter-spacing:.5px}
+.cover h2{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:22px;font-weight:700;letter-spacing:4px}
+.cover .issue{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:15px;color:var(--sub);margin-top:10px}
+.cover .meta{font-size:12.5px;color:var(--faint);margin-top:6px}
+.mode{display:inline-block;margin-top:14px;font-size:12px;border-radius:999px;padding:3px 12px;font-weight:700}
+.mode.warn{background:#fae9e4;color:var(--coral-deep)} .mode.ok{background:#eaf3ec;color:#3d7a52}
+.warn{background:#fae9e4;border:1px solid #f0c4b9;color:#8f3220;border-radius:10px;
+padding:12px 16px;font-size:13px;line-height:1.8;margin:0 0 18px;text-align:left}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 14px;text-align:center}
+.stat-n{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:30px;font-weight:700;color:var(--gold)}
+.stat-l{font-size:12.5px;font-weight:700;margin-top:2px}
+.stat-s{font-size:11px;color:var(--faint)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+.card h2,.chapter h2{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:19px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.cnt{font-size:12px;color:var(--faint);font-weight:400}
+.figcap{font-size:12px;color:var(--sub);margin-top:8px;line-height:1.7}
+.note{font-size:11.5px;color:var(--coral-deep);background:#fae9e4;border-radius:8px;padding:6px 10px;margin-top:8px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:14px}
+.item header{border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:14px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--sub)}
+.badge{background:var(--ink);color:#fff;border-radius:5px;padding:1px 7px;font-weight:700}
+.score{color:var(--gold);font-weight:800;font-size:14px}
+.tag{background:var(--gold-soft);color:var(--gold);border-radius:5px;padding:1px 8px;font-weight:600}
+.veri{border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700}
+.chip{border:1px solid var(--line);background:#f7f8f6;border-radius:999px;padding:1px 9px;font-size:11px;color:var(--sub)}
+.item h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:17.5px;line-height:1.6;margin-top:9px}
+.blk{margin-bottom:13px}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:2px;color:var(--gold);margin-bottom:5px}
+.blk p{font-size:13.5px;color:#202a2f;text-align:justify}
+.blk ul{font-size:13.5px;padding-left:20px;color:#202a2f}
+.blk li{margin-bottom:4px}
+.blk.tech{background:#f7f8f6;border:1px dashed var(--line);border-radius:10px;padding:12px 14px}
+.quote{background:#eaf3ec;border-left:3px solid #3d7a52;padding:9px 13px;border-radius:0 8px 8px 0;
+font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:13px;color:#2f5f40;margin-bottom:8px}
+.quote .loc{display:block;font-family:-apple-system,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;font-size:11px;color:#5f8a6d;margin-top:4px}
+.cite{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;padding:6px 0;
+border-bottom:1px dashed var(--line)}
+.tag.ok{background:#eaf3ec;color:#3d7a52} .tag.warn{background:var(--gold-soft);color:var(--gold)}
+.tag{border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.srcrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;
+border-top:1px dashed var(--line);padding-top:11px}
+.srcbtn{background:var(--gold);color:#fff;border-radius:8px;padding:7px 15px;font-size:13px;font-weight:600}
+.srcbtn:hover{filter:brightness(.94);text-decoration:none}
+.srcbtn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.muted{color:var(--faint)}
+.empty{padding:34px;text-align:center;color:var(--sub)}
+.excl{font-size:12.5px;color:var(--sub);padding-left:20px;line-height:1.9}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f2f4f1;font-weight:700}
+td.t{max-width:340px}
+tr.out td{color:var(--faint)}
+.h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:16px;margin:18px 0 8px}
+.notebox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;font-size:13px;color:var(--sub)}
+.notebox h3{font-family:"Songti SC","STSong","SimSun","Noto Serif SC",serif;font-size:16px;color:var(--ink);margin-bottom:8px}
+.notebox p{margin-bottom:8px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.cover{padding:30px 20px}}
+@media print{body{background:#fff}.card,.item,.cover,.stat{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<div class="cover">
+  <div class="kicker">合规洞察 · 可视化版</div>
+  <h1>综合监管动态</h1>
+  <h2>合规洞察报告</h2>
+  <div class="issue">（未编号期次）</div>
+  <div class="meta">监测窗口：2026年12月2日至2026年12月16日 ｜ 本期信息截至2026年12月16日 ｜ 生成时间：2026-12-16 12:20</div>
+  <div class="meta">报告模式：演示/工作稿（含待核验条目）</div>
+  <span class="mode warn">含待核验条目</span>
+</div>
+
+<div class="warn">本报告为**含待核验条目的演示/工作稿**：窗口内 15 条尚未完成原文核验，全部条目已逐条标注「待核验·演示内容」，未经核验不得对外作为当期监管动态引用；切换正式模式后这 15 条将被排除。</div>
+
+<div class="stats"><div class="stat"><div class="stat-n">15</div><div class="stat-l">窗口内条目</div><div class="stat-s">回溯窗口全部条目</div></div><div class="stat"><div class="stat-n">4</div><div class="stat-l">自动入选</div><div class="stat-s">相关度阈值 55</div></div><div class="stat"><div class="stat-n">15</div><div class="stat-l">未核验/演示</div><div class="stat-s">正式模式将排除</div></div><div class="stat"><div class="stat-n">58.2</div><div class="stat-l">平均相关度</div><div class="stat-s">入选条目均分</div></div></div>
+
+<div class="card">
+  <h2>窗口内条目趋势</h2>
+  <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="窗口内每日条目趋势"><rect width="720" height="240" fill="#ffffff"/><line x1="46" y1="186.0" x2="700" y2="186.0" stroke="#dfe4e1"/><text x="38" y="190.0" text-anchor="end" font-size="10" fill="#5b6b70">0</text><line x1="46" y1="147.0" x2="700" y2="147.0" stroke="#dfe4e1"/><text x="38" y="151.0" text-anchor="end" font-size="10" fill="#5b6b70">0</text><line x1="46" y1="108.0" x2="700" y2="108.0" stroke="#dfe4e1"/><text x="38" y="112.0" text-anchor="end" font-size="10" fill="#5b6b70">1</text><line x1="46" y1="69.0" x2="700" y2="69.0" stroke="#dfe4e1"/><text x="38" y="73.0" text-anchor="end" font-size="10" fill="#5b6b70">2</text><line x1="46" y1="30.0" x2="700" y2="30.0" stroke="#dfe4e1"/><text x="38" y="34.0" text-anchor="end" font-size="10" fill="#5b6b70">3</text><rect x="56.5" y="30.0" width="22.7" height="156.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="56.5" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><text x="67.8" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-02</text><rect x="100.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="100.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="143.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="143.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="155.0" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-04</text><rect x="187.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="187.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="230.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="230.9" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="242.2" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-06</text><rect x="274.5" y="134.0" width="22.7" height="52.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="274.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="318.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="318.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="329.4" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-08</text><rect x="361.7" y="30.0" width="22.7" height="156.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="361.7" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="405.3" y="82.0" width="22.7" height="104.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="405.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="416.6" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-10</text><rect x="448.9" y="82.0" width="22.7" height="104.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="448.9" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><rect x="492.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="492.5" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><text x="503.8" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-12</text><rect x="536.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="536.1" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="579.7" y="134.0" width="22.7" height="52.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="579.7" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><text x="591.0" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-14</text><rect x="623.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="623.3" y="186.0" width="22.7" height="0.0" fill="#b8873a" rx="2"/><rect x="666.9" y="30.0" width="22.7" height="156.0" fill="#b8873a" opacity=".35" rx="2"/><rect x="666.9" y="134.0" width="22.7" height="52.0" fill="#b8873a" rx="2"/><text x="678.2" y="202" text-anchor="middle" font-size="9.5" fill="#5b6b70">12-16</text><rect x="46" y="210" width="10" height="10" fill="#b8873a" opacity=".35" rx="2"/><text x="61" y="219" font-size="10.5" fill="#5b6b70">窗口内全部条目</text><rect x="176" y="210" width="10" height="10" fill="#b8873a" rx="2"/><text x="191" y="219" font-size="10.5" fill="#5b6b70">自动入选条目</text></svg>
+  <div class="note">示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用</div>
+</div>
+
+<div class="card">
+  <h2>入选条目类型分布</h2>
+  <svg viewBox="0 0 720 124" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="124" fill="#ffffff"/><text x="158" y="29" text-anchor="end" font-size="12" fill="#13191c">行业动态</text><rect x="168" y="17" width="472.0" height="16" fill="#b8873a" opacity="0.90" rx="3"/><text x="648.0" y="30" font-size="11.5" fill="#5b6b70">2</text><text x="158" y="59" text-anchor="end" font-size="12" fill="#13191c">征求意见</text><rect x="168" y="47" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="60" font-size="11.5" fill="#5b6b70">1</text><text x="158" y="89" text-anchor="end" font-size="12" fill="#13191c">政策文件</text><rect x="168" y="77" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="90" font-size="11.5" fill="#5b6b70">1</text></svg>
+  <h2 style="margin-top:18px">命中业务线分布（内部评分口径，不含公司身份信息）</h2>
+  <svg viewBox="0 0 720 214" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="214" fill="#ffffff"/><text x="158" y="29" text-anchor="end" font-size="12" fill="#13191c">数据要素</text><rect x="168" y="17" width="472.0" height="16" fill="#b8873a" opacity="0.90" rx="3"/><text x="648.0" y="30" font-size="11.5" fill="#5b6b70">4</text><text x="158" y="59" text-anchor="end" font-size="12" fill="#13191c">信息化·网安</text><rect x="168" y="47" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="60" font-size="11.5" fill="#5b6b70">2</text><text x="158" y="89" text-anchor="end" font-size="12" fill="#13191c">AI应用</text><rect x="168" y="77" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="90" font-size="11.5" fill="#5b6b70">2</text><text x="158" y="119" text-anchor="end" font-size="12" fill="#13191c">涉外合规</text><rect x="168" y="107" width="236.0" height="16" fill="#b8873a" opacity="0.73" rx="3"/><text x="412.0" y="120" font-size="11.5" fill="#5b6b70">2</text><text x="158" y="149" text-anchor="end" font-size="12" fill="#13191c">数字建造平台</text><rect x="168" y="137" width="118.0" height="16" fill="#b8873a" opacity="0.64" rx="3"/><text x="294.0" y="150" font-size="11.5" fill="#5b6b70">1</text><text x="158" y="179" text-anchor="end" font-size="12" fill="#13191c">产业互联网·招采</text><rect x="168" y="167" width="118.0" height="16" fill="#b8873a" opacity="0.64" rx="3"/><text x="294.0" y="180" font-size="11.5" fill="#5b6b70">1</text></svg>
+  <div class="figcap">业务线为相关度评分的内部权重维度，用于排序，不代表已确认的业务事实。</div>
+  <div class="note">示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用</div>
+</div>
+
+<section class="chapter"><h2>人工智能与算法监管动态<span class="cnt">1 条</span></h2>
+<article class="item" id="item-itm-20261216-8954">
+  <header>
+    <div class="meta">
+      <span class="badge">01</span>
+      <span class="score">57</span>
+      <span class="tag">行业动态</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">澎湃新闻 · 澎湃 › 财经 · 2026-12-16</span>
+      <span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>百度回应文心智能体平台月底停服：已整合至“百度一镜”，未来不再局限于单一智能体形态</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>百度回应文心智能体平台月底停服：已整合至“百度一镜”，未来不再局限于单一智能体形态
+澎湃新闻记者 吴雨欣
+原创新闻
+2026-12-16 18:16
+来源：澎湃新闻
+∙ 10%公司 &gt;
+听全文
+字号
+百度文心智能体平台将停服，相关产品能力已整合至“百度一镜”。
+12月16日消息，百度文心智能体平台发布停服公告，文心智能体平台将于12月31日停止运营，届时用户所创建的智能体、插件、工作流、知识库及其他相关服务或功能将无法使用。平台提醒用户提前做好备份与迁移工作。同时，对于平台上有相关收益的用户，可前往百度交易平台进行提现操作。
+据澎湃新闻记者了解，近日，百度对文心智能体平台进行业务整合与发展策略升级，将智能体能力与数字人业务深度融合。此次整合标志着百度智能体业务不再局限于单一形态，而是向全场景、多模态方向演进，后续相关产品能力已整合至“百度一镜”，为用户提供全新体验。
+文心智能体平台AgentBuilder是基于文心大模型的智能体构建平台，为开发者提供低成本的开发方式，支持根据自身行业领域、应用场景，打造大模型时代的原生应用。而百度一镜是百度旗下全场景数字人平台，原名为“慧播星”。
+业内分析认为，此次业务整合或是百度智能体发展策略的重要升级。从单一智能体形态到与数字人的深度融合，百度正推动AI交互从工具型向人格化演进，构建覆盖多场景、多形态的智能服务生态。
+11月16日，百度（Nasdaq：BIDU，09888.HK）发布三季度财报，收入为308亿元（46.0亿美元），同比减少1%，环比减少2%；归属百度的净利润为14亿元（2.08亿美元），同比扭亏为盈，净利润率为5%；非公认会计准则下归属于百度的净利润为24亿元（3.57亿美元），根据公告数据测算，同比下降约36%，非公认会计准则净利润率为8%。
+12月10日，百度发布公告称，百度集团董事会批准派发首次现金股息，总额约1.5亿美元，将予派付的股息为每股普通股0.055美元，或每股美国存托股0.440美元（每股美国存托股代表八股A类普通股）。
+截至12月16日，百度港股跌2.70%，报61.3港元/股。
+责任编辑：刘秀浩
+图片编辑：朱伟辉
+澎湃新闻报料：021-962866
+澎湃新闻，未经授权不得转载
++1
+收藏
+我要举报
+#百度
+更多澎湃快讯
+查看更多
+扫码下载澎湃新闻客户端
+Android版
+iPhone版
+iPad版
+关于澎湃
+加入澎湃
+联系我们
+广告合作
+法律声明
+隐私政策
+澎湃矩阵
+澎湃新闻微博
+澎湃新闻公众号
+澎湃新闻抖音号
+派生万物开放平台
+IP SHANGHAI
+SIXTH TONE
+新闻报料
+报料热线: 021-962866
+报料邮箱: news@thepaper.cn
+沪ICP备14003370号
+沪公网安备31010602008124号
+互联网新闻信息服务许可证：31120170006
+增值电信业务经营许可证：沪B2-2017116
+© 2014-2026 上海东方报业有限公司</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.thepaper.cn/newsDetail_forward_34713420" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section><section class="chapter"><h2>数据要素与个人信息保护监管动态<span class="cnt">1 条</span></h2>
+<article class="item" id="item-itm-20261211-3570">
+  <header>
+    <div class="meta">
+      <span class="badge">02</span>
+      <span class="score">60</span>
+      <span class="tag">征求意见</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">全国网络安全标准化技术委员会 · TC260 › 标准动态 · 2026-12-11</span>
+      <span class="chip">数据要素</span><span class="chip">信息化·网安</span>
+    </div>
+    <h3>2026-12-11 关于发布《网络安全标准实践指南——个人信息保护 个人信息识别指南》的通知</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>申请成员单位
+|
+登录
+首页
+新闻动态
+行业观点
+标准征求意见
+出版物
+关于我们
+首页 / 新闻动态 / 通知公告
+关于发布《网络安全标准实践指南——个人信息保护 个人信息识别指南》的通知
+发布时间：
+2026-12-11
+网安秘字〔2026〕139号
+各有关单位:
+为帮助理解和实施个人信息保护政策法规,针对个人信息保护关键内容和难点堵点,秘书处组织编制了《网络安全标准实践指南——个人信息保护个人信息识别指南》。
+本《实践指南》给出了个人信息识别方法,对个人信息识别要素进行了阐释和示例,可为个人信息处理者识别个人信息提供指引。
+附件:《网络安全标准实践指南——个人信息保护个人信息识别指南》
+全国网络安全标准化技术委员会秘书处
+2026年12月10日
+附件：
+《网络安全标准实践指南——个人信息保护 个人信息识别指南》.pdf
+分享到：
+微信分享“扫一扫”
+全国网络安全标准化技术委员会秘书处 版权所有 ©2009-2026
+地址：中国 北京 安定门东大街一号 中国电子技术标准化研究院
+联系电话：010-64102730,64102731 传真：010-64102997 邮编：100007
+京ICP备05013730号-14
+京公网安备11010102004561号
+新闻动态</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.tc260.org.cn/tc260/tzgg/202612/1f38ae6dffab47f5b7b3e432f3ceaaaf.shtml" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section><section class="chapter"><h2>平台经济与市场秩序监管动态<span class="cnt">1 条</span></h2>
+<article class="item" id="item-itm-20261214-8818">
+  <header>
+    <div class="meta">
+      <span class="badge">03</span>
+      <span class="score">57</span>
+      <span class="tag">行业动态</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">澎湃新闻 · 澎湃 › 财经 · 2026-12-14</span>
+      <span class="chip">产业互联网·招采</span><span class="chip">数据要素</span><span class="chip">涉外合规</span>
+    </div>
+    <h3>外汇局优化跨境投融资便利化政策：便利资本项目收入直接结汇支付</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>外汇局优化跨境投融资便利化政策：便利资本项目收入直接结汇支付
+澎湃新闻记者 陈月石
+原创新闻
+2026-12-14 22:19
+来源：澎湃新闻
+∙ 金改实验室 &gt;
+听全文
+字号
+国家外汇局进一步优化跨境投融资便利化政策。
+12月14日，国家外汇管理局发布消息称，为更好服务实体经济，提升跨境投融资便利化水平，发布《国家外汇管理局关于进一步优化跨境投融资便利化政策有关事宜的通知》（汇发〔2026〕53号，以下简称《通知》），自2027年1月15日起施行。
+《通知》主要内容涵盖三大方面，一是提升直接投资便利化水平，二是扩大跨境融资高水平开放。三是优化资本项目业务登记管理。
+具体来说，在提升直接投资便利化水平，《通知》涵盖了四方面内容。
+一是便利资本项目收入直接结汇支付。境内机构可在一定金额内凭支付命令函将资本项目收入（指资本金和外债资金）直接结汇支付至境内人民币账户，资金使用应遵守资本项目收入使用负面清单要求。资本项目收入直接结汇支付金额为每月不超过等值50万美元。境内机构以备用金名义使用资本项目收入的相关规定不再执行。
+二是便利境外直接投资备用金汇出。境内机构以备用金名义汇出资金用于境外企业房租、水电、人员、办公、交通、税费、零星采购等日常小额经营开支的，可凭备用金境外使用用途承诺函在银行办理。境外投资备用金汇出为每月不超过等值20万美元，且累计不超过该境内机构境外直接投资登记汇出额度的10%。
+三是简化境外直接投资资金汇出审核材料，免于企业重复提供单证。
+四是优化境外直接投资资金汇出审核，保障企业正常经营资金高效便捷使用。
+在扩大跨境融资高水平开放方面，《通知》涵盖四方面内容。
+一是扩大跨境融资便利主体范围。创新型中小企业、制造业单项冠军企业、科改示范企业，（国家）企业技术中心、智能工厂梯度培育体系（先进级及以上）以及农业农村部重点实验室名单内企业等科技企业，原则上可在不超过等值1000万美元额度内借用外债。其中，有关部门依托“创新积分制”遴选的符合条件的企业原则上可在不超过等值2000万美元额度内申请。
+二是下调关联企业借款类别风险转换因子系数。宏观审慎管理模式下，符合条件的境内企业向境外关联企业借用外债，其类别风险转换因子由1下调至0.5。
+三是全国推广绿色外债政策。宏观审慎管理模式下，符合条件的企业借用外债用于绿色发展或低碳转型项目的，其类别风险转换因子由1下调至0.5。
+四是全国推广融资租赁母子公司共享外债额度。宏观审慎管理模式下，融资租赁公司子公司在自身外债额度不足时，可使用其母公司尚未使用的外债额度借用外债。
+在优化资本项目业务登记管理方面，《通知》允许境外直接投资登记省内异地办理。允许境内银行离岸部门贷款所涉部分登记由银行直接办理。扩大资本项目“网上办”业务范围。
+责任编辑：葛佳
+图片编辑：李晶昀
+校对：张亮亮
+澎湃新闻报料：021-962866
+澎湃新闻，未经授权不得转载
++1
+收藏
+我要举报
+#优化跨境投融资便利化政策
+更多澎湃快讯
+查看更多
+扫码下载澎湃新闻客户端
+Android版
+iPhone版
+iPad版
+关于澎湃
+加入澎湃
+联系我们
+广告合作
+法律声明
+隐私政策
+澎湃矩阵
+澎湃新闻微博
+澎湃新闻公众号
+澎湃新闻抖音号
+派生万物开放平台
+IP SHANGHAI
+SIXTH TONE
+新闻报料
+报料热线: 021-962866
+报料邮箱: news@thepaper.cn
+沪ICP备14003370号
+沪公网安备31010602008124号
+互联网新闻信息服务许可证：31120170006
+增值电信业务经营许可证：沪B2-2017116
+© 2014-2026 上海东方报业有限公司</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.thepaper.cn/newsDetail_forward_34697600" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section><section class="chapter"><h2>数字建造与行业应用监管动态<span class="cnt">1 条</span></h2>
+<article class="item" id="item-itm-20261202-8295">
+  <header>
+    <div class="meta">
+      <span class="badge">04</span>
+      <span class="score">59</span>
+      <span class="tag">政策文件</span>
+      <span class="veri" style="color:#a8762e;background:#f5eedd">● 待核验</span>
+      <span class="muted">国家数据局 · 国家数据局官网 › 政策发布 · 2026-12-02</span>
+      <span class="chip">数字建造平台</span><span class="chip">AI应用</span><span class="chip">数据要素</span><span class="chip">信息化·网安</span>
+    </div>
+    <h3>住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见</h3>
+    
+  </header>
+  <div class="blk"><div class="lab">事项内容</div><p>住房城乡建设部等9部门关于
+实施“人工智能+城市治理”行动的意见
+建办〔2026〕71号
+各省、自治区、直辖市住房城乡建设厅（委、管委）、发展改革委、网信部门、教育厅（委）、工业和信息化主管部门、财政厅（局）、交通运输厅（局、委）、应急管理厅（局）、数据管理部门，新疆生产建设兵团住房城乡建设局、发展改革委、网信办、教育局、工业和信息化局、财政局、交通运输局、应急管理局、数据局：
+为贯彻落实党中央、国务院关于深入实施“人工智能+”行动的决策部署，积极探索面向未来的智慧城市管理模式，大力实施“人工智能+城市治理”行动，加快建设便捷高效的智慧城市，提出以下意见。
+一、总体要求
+以习近平新时代中国特色社会主义思想为指导，深入贯彻落实中央城市工作会议精神，践行人民城市理念，坚持应用牵引、场景驱动，强化标准引领，加快城市房屋建筑和市政设施基础信息库和行业高质量数据集建设，创新应用一批高水平、自主可控的行业大模型和智能体，推动人工智能与城市治理广泛深入融合，与好房子、好小区、好社区、好城区建设协同增效，更好服务现代化人民城市建设。
+到2030年，建成一批“人工智能+城市治理”标志性创新工程，打造一批高水平、自主可控的“城市治理智能体”，总结一批创新民生服务的新场景，形成一批高水平运营、高效能治理、可持续可复制的城市治理新模式，推动构建“人工智能+城市治理”平台体系，逐步建成功能完备、高效协同、经济实用、科学规范的“人工智能+城市治理”生态体系。
+二、提升城市智慧高效治理水平
+（一）加快城市感知能力数智化升级。按照统一规划、集约高效、急用先行、有序推进原则，实施城市基础设施数字化改造。围绕城市基础设施生命线安全工程、市政交通、公共空间等重点领域开展城市数字更新，按需部署泛在智能感知终端，构建“天、空、地、体”立体化智能感知体系，实现“天上看、地上查、网上管”。积极稳妥推进感知数据与城市智能中枢对接，做好与城市运行安全、安全生产、消防安全、交通管理、应急指挥等核心场景深度适配，为实时感知、动态监测、智能预警提供基础支撑。进一步加大5G轻量化（5G RedCap）部署力度，拓展移动物联网覆盖范围。
+（二）协同构建高质量数据集。建立健全跨部门、跨层级的城市治理数据汇聚治理与动态更新机制，制定统一的数据标准与接口规范，形成城市治理数据资源“一本账”。深化城市房屋建筑、市政设施等领域数据治理，建设城市更新、工程监管、城市房屋建筑和市政设施管理等高质量数据集。夯实数据跨部门、跨层级共享基础，分类建设城市交通、社会治安、安全生产、应急指挥与防灾减灾救灾等行业高质量数据集。持续推进城市运行管理、交通运行感知、公共安全防控、应急指挥调度、生态环境监测等行业数据整合共享。
+（三）完善城市信息模型（CIM）平台。推进CIM平台迭代升级，打造集约统一、数据融合、高效协同的城市数字底座。依托房屋建筑统一代码制度，推动安全可靠建筑信息模型（BIM）、物联网（IoT）数据与CIM平台对接，构建智慧城市基础通用模型数据集及人工智能平台，打造高精度、可交互的城市虚拟映射空间，逐步实现房屋建筑“一码一模一源”。推动将城市体检数据、城建档案数字化等工作成果纳入CIM平台，建设国家房屋建筑和市政设施基础信息库，并与城市感知系统、基础数据库深度融合，提升模型轻量化技术支撑能力。统筹城市运行管理服务平台与CIM平台建设，强化全量数据治理与动态融合能力，实现信息共享、分级监管、协同联动。重点拓展CIM平台在城市体检、城市更新、政务服务、公共卫生、应急管理、智慧交通、智慧文旅、低空经济等领域的深度应用。
+（四）提高城市安全韧性水平。深入推进城市基础设施生命线安全工程建设，在对燃气、供水、排水、热力、桥梁、隧道、管廊等设施科学布设物联感知设备的基础上，探索应用人工智能、大数据等技术，加强风险隐患监测分析，健全风险预警和处置机制，持续增强城市运行风险防控能力。推动人工智能在公共安全方面的应用，构建城市安全态势智能感知、综合应急动态管控、案事件智能研判等实战应用体系。推进城市安全风险监测智能预警体系建设，开展极端天气快速研判、巨灾风险评估、灾害事故模拟推演、应急资源智能调度、工程安全隐患识别等工作，提升防灾减灾救灾实战效能。强化人工智能装备应用，推动无人机、机器人在工程建设、城市安全、应急救援等领域规模化应用，全面系统提升城市安全韧性水平。
+三、创新人工智能赋能应用
+（五）拓展为民服务应用场景。加快“一网通办”智能转型，充分发挥“人、房、企”数据汇集优势，推动人工智能支撑政务服务智能受理、要件审查、内容校核和风险提示，推广智能填表、资料自动核验等应用。加快智慧城市无人体系建设，夯实全域感知与数字孪生技术基础。推动智慧城市和智能网联汽车协同发展，深化交通拥堵治理，推动交通流量实时预测、公交优先调度等场景规模化应用，提升城市规划、建设与治理环节智能化水平。推动人工智能赋能“好房子”建设，提升居住智能化水平。积极探索社区党组织领导下的居民委员会、业主委员会、物业服务企业协调运行新模式，以人工智能赋能物业服务提质增效。结合完整社区、无障碍环境建设等，推动开展社区安防、物业服务、便民设施等智能化改造，发展房车网融合新能源、居家机器人、环卫机器人等个性化服务应用。建设便民惠民智慧生活服务圈，提高社区治理数字化、智能化水平。
+（六）完善城市智能运行体系。建立健全城市管理统筹协调机制，深化城市运行“一网统管”建设，完善城市运行监测、事件流转处置、指挥调度、决策支持等功能，推进“高效处置一件事”覆盖城市运行管理重点场景。聚焦房屋全生命周期安全管理，智能监测“人房地钱”信息，重点推进房地产信息与风险提示、老旧房屋结构安全智能监测、历史建筑数字化保护、城市体检智能诊断与更新决策辅助等场景落地。推动数据跨部门跨层级共享和业务协同，打造指挥调度平台，完善覆盖城市运行、公共安全、应急联动等领域的城市运行体征指标体系，实现城市运行态势一屏统览、一体调度、协同处置。
+（七）培育“人工智能+”发展新生态。加快构建人工智能产学研用协同创新体系，培育城市治理领域人工智能应用服务商，培育和拓展具身智能、低空经济在智能建造、城市治理等领域应用场景。鼓励建筑、房地产、制造等传统产业数智化转型升级，支持企业在生产经营中深度集成人工智能技术，建设行业大模型和企业智能体。深化人工智能赋能绿色低碳发展，推动水环境智慧监测、碳足迹模拟等与城市治理业务场景深度融合。开展“宽带提质”专项行动，将光纤到房间（FTTR）室内布线要求纳入“好房子”建设要求，加快制定全屋组网技术方案，提升家庭宽带接入能力。常态化推进“高效办成一件事”，推动人工智能在水电气热、衣食住行等民生实事的应用。发展全屋智能，强化人工智能在房屋交易、物业运维等方面应用，打造高品质城市生活空间。
+（八）有序推进数据资源开发利用。加强智能算力互联互通和供需匹配，按照国家有关规定开展“人工智能+城市治理”专业大模型安全评估，并建立健全算法备案管理机制。稳步推进数据集安全开发与授权运营，支撑住房城乡建设、交通、工业和信息化、应急管理等重点领域行业大模型研发训练，以高质量数据供给释放数据要素价值。充分发挥城市场景富集优势，安全有序引入社会资本参与治理场景建设运营。推动各类数据资源高效流通、产品服务协同复用，在保障数据安全基础上，探索建立公共数据资源开发利用机制。
+四、保障支持措施
+（九）强化创新引领的技术保障支撑。建设“人工智能+城市治理”智能社会治理实验基地和联合实验室，探索“人工智能+城市治理”应用创新，在确保数据安全的前提下，探索“数据不出域”等开发模式。探索建设“模数共振”空间等新型载体，支撑人工智能模型训练与应用，有效利用跨主体数据资源。加速技术研发、工程实现与产品落地一体化协同发展。充分发挥产业联盟、标准化组织作用，加快完善“人工智能+城市治理”制度体系和标准框架。鼓励企业参与国家人工智能开源社区建设，在符合安全要求的前提下，推动共性技术成果共建共享。
+（十）健全多元投入的资金支持机制。坚持问题导向、量力而行、循序渐进，严格规范智慧城市相关项目审批，确保财政资金发挥积极效应。统筹利用现有资金渠道，对符合条件的关键技术攻关、重大项目建设、试点等给予支持。开展“人工智能+城市治理”试点城市建设。鼓励各地探索多渠道投入机制，积极引导创业投资基金、社会资本参与场景开发与运营。支持金融机构与城市治理部门在依法合规、风险可控前提下加强合作，创新符合数据要素特征的金融产品和服务，推动形成投融资良性互动、市场稳健运行的健康生态。
+（十一）夯实产教融合的人才保障根基。支持高校、职业学校设置“人工智能+城市治理”交叉学科和专业，探索开展建筑学、土木工程、城乡规划等传统学科的人工智能方向改革。鼓励企业与高校、科研院所共建实验室和实训基地，加强人工智能技术开发、数据分析、数据合规等复合型人才培养，提升既有业务与人工智能技术的融合能力。
+（十二）筑牢可信可控的安全保障体系。依托城市可信数据空间建设，构建覆盖数据流通全链条的信任体系。建立健全人工智能应用安全监测、伦理治理、风险预警、应急响应机制，强化政府引导与行业自律。加强重要数据和核心模型的安全管理，建立安全审查和风险评估机制。严格落实网络和数据安全相关法律法规，加强网络安全管理和技术防护措施，深化密码技术应用。
+住房城乡建设部、国家发展改革委、中央网信办、教育部、工业和信息化部、财政部、交通运输部、应急管理部、国家数据局等部门将加强统筹协调，推进规则制定与成效评估，及时总结可复制、可推广的经验做法。各地要结合实际建立健全高层级推进机制，大力实施“人工智能+城市治理”行动，加大应用场景开放力度，将高价值场景应用成效纳入相关评价体系。鼓励京津冀、长三角、粤港澳大湾区等重点城市群率先探索协同治理新模式，构建集成高效、科学会商的联合治理新格局。
+住房城乡建设部
+国家发展改革委
+中央网信办
+教育部
+工业和信息化部
+财政部
+交通运输部
+应急管理部
+国家数据局
+2026年11月19日
+（此件主动公开）
+附件：</p></div>
+  <footer class="srcrow"><a class="srcbtn" href="https://www.nda.gov.cn/sjj/zwgk/zcfb/1202/20261202193631146753972_pc.html" target="_blank" rel="noopener">查看原文 ↗</a><span class="muted">原文直链</span>
+    <span class="muted">核验说明：已从公开列表页采集，原文直链待人工核验后方可标记为已核验</span>
+  </footer>
+</article></section>
+
+<div class="card">
+  <h2>下一步工作建议</h2>
+  <ol class="excl"><li class='muted'>无可自动汇总的建议。</li></ol>
+  <div class="figcap">以上为按入选条目自动汇总的跟踪提示，落实情况需人工确认，本报告不主张任何事项已完成。</div>
+</div>
+
+<div class="card">
+  <h2>附录：本期信息索引（含未入选条目）</h2>
+  <table><thead><tr><th>#</th><th>标题</th><th>日期</th><th>类型</th><th>发布主体</th>
+  <th>相关度</th><th>核验状态</th><th>结果</th></tr></thead><tbody><tr class="in"><td>1</td><td class="t">2026-12-11 关于发布《网络安全标准实践指南——个人信息保护 个人信息识别指南》的通知</td><td>2026-12-11</td><td>征求意见</td><td>全国网络安全标准化技术委员会</td><td>60</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>2</td><td class="t">住房城乡建设部等9部门关于实施“人工智能+城市治理”行动的意见</td><td>2026-12-02</td><td>政策文件</td><td>国家数据局</td><td>59</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>3</td><td class="t">百度回应文心智能体平台月底停服：已整合至“百度一镜”，未来不再局限于单一智能体形态</td><td>2026-12-16</td><td>行业动态</td><td>澎湃新闻</td><td>57</td><td>待核验</td><td>入选</td></tr><tr class="in"><td>4</td><td class="t">外汇局优化跨境投融资便利化政策：便利资本项目收入直接结汇支付</td><td>2026-12-14</td><td>行业动态</td><td>澎湃新闻</td><td>57</td><td>待核验</td><td>入选</td></tr><tr class="out"><td>5</td><td class="t">数据不出境，智能卖全球：临港推出“境内计算、境外交付”的AI出海新模式</td><td>2026-12-10</td><td>行业动态</td><td>澎湃新闻</td><td>53</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>6</td><td class="t">11月经济数据出炉，如何看待当前经济运行态势</td><td>2026-12-16</td><td>政策文件</td><td>中国政府网</td><td>52</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>7</td><td class="t">2026-12-10 网络安全国家标准基础知识培训活动在北京顺利举办</td><td>2026-12-10</td><td>征求意见</td><td>全国网络安全标准化技术委员会</td><td>50</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>8</td><td class="t">渣打银行多个市场数字服务中断，全球网络安全引发关注</td><td>2026-12-07</td><td>行业动态</td><td>澎湃新闻</td><td>49</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>9</td><td class="t">国家统计局关于2026年粮食产量数据的公告</td><td>2026-12-11</td><td>政策文件</td><td>国家统计局</td><td>48</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>10</td><td class="t">玉渊谭天丨人工智能时代的中国经济如何走？</td><td>2026-12-09</td><td>行业动态</td><td>澎湃新闻</td><td>48</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>11</td><td class="t">临港滴水湖畔论道资管AI：大模型、智能体如何从“可用”迈向“可信”</td><td>2026-12-16</td><td>行业动态</td><td>澎湃新闻</td><td>46</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>12</td><td class="t">关税与供应链本土化推高成本，北美电池组价格涨幅全球最大</td><td>2026-12-02</td><td>行业动态</td><td>澎湃新闻</td><td>44</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>13</td><td class="t">余承东不再负责盘古大模型？华为相关人士：说法不实，并无所谓“调整”一说</td><td>2026-12-09</td><td>行业动态</td><td>澎湃新闻</td><td>42</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>14</td><td class="t">元宇宙领域首个国标立项！我国将建立全国统一数字人身份标识体系</td><td>2026-12-09</td><td>行业动态</td><td>澎湃新闻</td><td>42</td><td>待核验</td><td>未入选</td></tr><tr class="out"><td>15</td><td class="t">图表：拟服务超2万家 人工智能赋能中小企业全国行启动</td><td>2026-12-02</td><td>政策文件</td><td>中国政府网</td><td>40</td><td>待核验</td><td>未入选</td></tr></tbody></table>
+  <h3>排除清单（11 条，如实列示）</h3><ul class="excl"><li><b>数据不出境，智能卖全球：临港推出“境内计算、境外交付”的AI出海新模式</b>（53 分）— 相关度 53 低于阈值 55</li><li><b>11月经济数据出炉，如何看待当前经济运行态势</b>（52 分）— 相关度 52 低于阈值 55</li><li><b>2026-12-10 网络安全国家标准基础知识培训活动在北京顺利举办</b>（50 分）— 相关度 50 低于阈值 55</li><li><b>渣打银行多个市场数字服务中断，全球网络安全引发关注</b>（49 分）— 相关度 49 低于阈值 55</li><li><b>国家统计局关于2026年粮食产量数据的公告</b>（48 分）— 相关度 48 低于阈值 55</li><li><b>玉渊谭天丨人工智能时代的中国经济如何走？</b>（48 分）— 相关度 48 低于阈值 55</li><li><b>临港滴水湖畔论道资管AI：大模型、智能体如何从“可用”迈向“可信”</b>（46 分）— 相关度 46 低于阈值 55</li><li><b>关税与供应链本土化推高成本，北美电池组价格涨幅全球最大</b>（44 分）— 相关度 44 低于阈值 55</li><li><b>余承东不再负责盘古大模型？华为相关人士：说法不实，并无所谓“调整”一说</b>（42 分）— 相关度 42 低于阈值 55</li><li><b>元宇宙领域首个国标立项！我国将建立全国统一数字人身份标识体系</b>（42 分）— 相关度 42 低于阈值 55</li><li><b>图表：拟服务超2万家 人工智能赋能中小企业全国行启动</b>（40 分）— 相关度 40 低于阈值 55</li></ul>
+</div>
+
+<div class="notebox">
+  <h3>编制说明与真实性声明</h3>
+  <p>1. 选取方式：2026年12月2日至2026年12月16日（回溯 15 天）窗口内共
+     15 条，按相关度 ≥55 自动选取
+     4 条，未设逐条勾选或"确认入报告"。</p>
+  <p>2. 排除情况：共排除 11 条，其中未核验/演示
+     0 条、低于阈值 11 条；
+     正式模式下未核验条目一律不入报。</p>
+  <p>3. 日期口径：日期口径：本期入选条目的发布日期依据为列表页明确标注 4 条、按上下文推断 0 条、来源未知（旧条目默认） 0 条、人工录入或订正 0 条；发布日期依据仅说明该日期的记录来源与可信度，不等于条目已完成核验，核验状态以逐条标注为准。</p>
+  <p>4. 数据口径：示意数据：统计口径含未核验/演示条目，非真实监管统计，不得对外引用；图表由本报告数据实时生成，未引用任何外部官方统计。</p>
+  <p>5. 免责：本报告由合规洞察工具自动生成，其中的解读与建议为工具生成的分析参考，不构成法律意见；规范依据以官方发布文本为准，未能核验的依据未在本报告中声称已核对。</p>
+  
+  <p class="muted">生成时间 2026-12-16 12:20 · 文本版（Word）与本可视化版由同一份报告模型渲染，内容同源。</p>
+</div>
+
+</div></body></html>
